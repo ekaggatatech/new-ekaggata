@@ -1,0 +1,61 @@
+import { addresses } from "../content";
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap foot-grid">
+        <div>
+          <a className="logo" href="#top">
+            <img src="/ekaggata-logo.png" alt="Ekaggata — think beyond" />
+          </a>
+          <p>Specialist financial technology and enterprise technology expertise. From strategy to delivery.</p>
+          <p style={{ marginTop: 12 }}>
+            <a href="https://www.ekaggata.com">www.ekaggata.com</a>
+          </p>
+          <p className="fine">Social profiles · URLs to be confirmed</p>
+          <span className="in" aria-hidden="true">
+            in
+          </span>
+          <div className="address">
+            {addresses.map((office) => (
+              <p key={office.label}>
+                <strong>{office.label}</strong>
+                {office.lines.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3>Expertise</h3>
+          <a href="#markets">Industries</a>
+          <a href="#capabilities">Services</a>
+          <a href="#ai">AI & Automation</a>
+          <a href="#products">Products</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#/about">About Us</a>
+          <a href="#/about/careers">Careers</a>
+          <a href="#/insights">Insights</a>
+          <a href="#/contact">Contact</a>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <a href="#/contact">General enquiries</a>
+          <a href="#/contact">Consulting enquiries</a>
+          <a href="#/contact">Product demonstrations</a>
+          <a href="#/contact">Staff augmentation</a>
+        </div>
+      </div>
+      <div className="wrap legal">
+        <p>© 2026 Ekaggata Technologies. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#contact">Privacy Policy</a>
+          <a href="#contact">Terms & Conditions</a>
+        </nav>
+      </div>
+    </footer>
+  );
+}

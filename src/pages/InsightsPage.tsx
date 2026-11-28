@@ -1,0 +1,109 @@
+import { useMemo, useState } from "react";
+import { CrystalArt } from "../components/Visuals";
+import { featuredInsight, insightFilters, insightLibrary } from "../content";
+import { ContactBand } from "../sections/ContactBand";
+
+export function InsightsPage() {
+  const [filter, setFilter] = useState<(typeof insightFilters)[number]>("All insights");
+  const [query, setQuery] = useState("");
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return insightLibrary.filter((item) => {
+      const matchesFilter =
+        filter === "All insights" ||
+        (filter === "Articles" && item.filter === "Articles") ||
+        (filter === "Case Studies" && item.filter === "Case Studies") ||
+        (filter === "Industry Perspectives" && item.filter === "Industry Perspectives") ||
+        (filter === "Whitepapers" && item.filter === "Whitepapers");
+      const matchesQuery = !needle || `${item.title} ${item.kicker}`.toLowerCase().includes(needle);
+      return matchesFilter && matchesQuery;
+    });
+  }, [filter, query]);
+
+  return (
+    <>
+      <section className="page-hero" aria-labelledby="insights-page-title">
+        <div className="wrap">
+          <p className="crumb">Home / Insights</p>
+          <h1 id="insights-page-title">
+            Perspectives on Markets,
+            <br />
+            Technology & AI
+          </h1>
+          <p>Ideas and insights at the intersection of financial services, intelligent operations and digital engineering.</p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="featured-title">
+        <div className="wrap intro-grid">
+          <div className="intro-photo reveal">
+            <CrystalArt variant={featuredInsight.variant} label="Glass towers seen from below" />
+          </div>
+          <div className="intro-copy reveal">
+            <p className="eyebrow">{featuredInsight.kicker}</p>
+            <h2 id="featured-title">{featuredInsight.title}</h2>
+            <p>{featuredInsight.text}</p>
+            <a className="text-link" href="#library">
+              Read More →
+            </a>
+            <p className="fine">{featuredInsight.note}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section band" id="library" aria-labelledby="library-title">
+        <div className="wrap">
+          <h2 id="library-title" className="reveal">
+            Explore our thinking
+          </h2>
+          <div className="filters reveal" role="tablist" aria-label="Insight types">
+            {insightFilters.map((item) => (
+              <button
+                className={item === filter ? "filter active" : "filter"}
+                type="button"
+                key={item}
+                role="tab"
+                aria-selected={item === filter}
+                onClick={() => setFilter(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <label className="search reveal">
+            <span className="sr">Search insights</span>
+            <input
+              type="search"
+              value={query}
+              placeholder="Search by topic or keyword..."
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          {visible.length === 0 ? (
+            <p className="lede reveal">No matching editorial concepts. Try another topic or filter.</p>
+          ) : (
+            <div className="insight-grid">
+              {visible.map((item) => (
+                <article className="insight-card reveal" key={item.title}>
+                  <CrystalArt variant={item.variant} />
+                  <div className="pad">
+                    <p className="eyebrow">{item.kicker}</p>
+                    <h3>{item.title}</h3>
+                    <p className="text-link">Read More →</p>
+                    <p className="fine">Content placeholder · not yet published</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+          <p className="fine reveal" style={{ marginTop: 22 }}>
+            Showing {visible.length} editorial concept{visible.length === 1 ? "" : "s"}. Publication dates, authors and
+            final content to be approved.
+          </p>
+        </div>
+      </section>
+      <ContactBand />
+    </>
+  );
+}
