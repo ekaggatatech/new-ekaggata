@@ -25,13 +25,13 @@ export const megaMenus = [
     title: "Financial services. In depth.",
     text: "Domain understanding across the financial services value chain.",
     cta: "Explore Industries →",
-    href: "#markets",
+    href: "#/industries",
     items: [
-      { title: "Capital Markets", text: explore, href: "#markets" },
-      { title: "Investment Banking Operations", text: explore, href: "#operations" },
-      { title: "Banking & Financial Services", text: explore, href: "#markets" },
-      { title: "Asset & Wealth Management", text: explore, href: "#markets" },
-      { title: "Fintech & Financial Technology", text: explore, href: "#markets" },
+      { title: "Capital Markets", text: explore, href: "#/industries/capital-markets" },
+      { title: "Investment Banking Operations", text: explore, href: "#/industries/investment-banking" },
+      { title: "Banking & Financial Services", text: explore, href: "#/industries/banking" },
+      { title: "Asset & Wealth Management", text: explore, href: "#/industries/asset-wealth" },
+      { title: "Fintech & Financial Technology", text: explore, href: "#/industries/fintech" },
     ],
   },
   {
@@ -41,14 +41,14 @@ export const megaMenus = [
     title: "Specialist expertise. End-to-end.",
     text: "Connect business priorities with technology and delivery capabilities.",
     cta: "Explore Services →",
-    href: "#capabilities",
+    href: "#/services",
     items: [
-      { title: "Capital Markets Consulting", text: explore, href: "#markets" },
-      { title: "Investment Banking Operations", text: explore, href: "#operations" },
-      { title: "Digital Engineering & Product Development", text: explore, href: "#engineering" },
-      { title: "Enterprise Platforms & Integration", text: explore, href: "#engineering" },
-      { title: "Technology & Business Consulting", text: explore, href: "#consulting" },
-      { title: "Staff Augmentation", text: explore, href: "#consulting" },
+      { title: "Capital Markets Consulting", text: explore, href: "#/services/capital-markets-consulting" },
+      { title: "Investment Banking Operations", text: explore, href: "#/services/investment-banking" },
+      { title: "Digital Engineering & Product Development", text: explore, href: "#/services/digital-engineering" },
+      { title: "Enterprise Platforms & Integration", text: explore, href: "#/services/enterprise-platforms" },
+      { title: "Technology & Business Consulting", text: explore, href: "#/services/technology-consulting" },
+      { title: "Staff Augmentation", text: explore, href: "#/services/staff-augmentation" },
     ],
   },
   {
@@ -58,8 +58,8 @@ export const megaMenus = [
     title: "Intelligence with purpose.",
     text: "Enterprise AI, intelligent operations and trusted data foundations.",
     cta: "Explore AI & Automation →",
-    href: "#ai",
-    items: aiMenu.map((title) => ({ title, text: explore, href: "#ai" })),
+    href: "#/ai",
+    items: aiMenu.map((title) => ({ title, text: explore, href: "#/ai" })),
   },
 ];
 
@@ -371,26 +371,13 @@ export const aboutIndustries = [
 export const reviews = [
   {
     source: "Google",
-    rating: 3.9,
-    count: 9,
+    href: "https://www.google.com/maps/search/?api=1&query=Ekaggata+Technologies+and+Consultancy+Services+Trifecta+Adatto+Bengaluru",
     basis: "Google reviews",
-    quotes: [
-      {
-        rating: 5,
-        quote: "Very good company",
-        author: "Harshvardhan Patil",
-        meta: "A year ago",
-      },
-      {
-        rating: 3,
-        quote: "Good",
-        author: "vikash tiwari",
-        meta: "4 years ago",
-      },
-    ],
+    quotes: [],
   },
   {
     source: "AmbitionBox",
+    href: "https://www.ambitionbox.com/reviews/ekaggata-technologies-and-consultancy-services-reviews",
     rating: 4.6,
     count: 36,
     basis: "employee ratings",
@@ -425,6 +412,7 @@ export const reviews = [
   },
   {
     source: "Glassdoor",
+    href: "https://www.glassdoor.co.in/Reviews/Ekaggata-Consultant-Reviews-EI_IE4271516.0,8_KO9,19.htm",
     rating: 4.8,
     count: 33,
     basis: "employee ratings",

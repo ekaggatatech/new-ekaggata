@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { AboutPage } from "./pages/AboutPage";
+import { AiPage, IndustriesPage, ServicesPage } from "./pages/PracticePage";
 import { ContactPage } from "./pages/ContactPage";
 import { InsightsPage } from "./pages/InsightsPage";
 import { readRoute, type PageName } from "./route";
@@ -39,8 +40,11 @@ export default function App() {
     const parts = hash.split("/");
     const anchor = parts[2];
     if (anchor) {
-      document.getElementById(anchor)?.scrollIntoView();
-      return;
+      const target = document.getElementById(anchor);
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
     }
     if (page === "home") {
       const id = hash.replace(/^#/, "");
@@ -62,6 +66,9 @@ export default function App() {
         {page === "about" ? <AboutPage /> : null}
         {page === "insights" ? <InsightsPage /> : null}
         {page === "contact" ? <ContactPage /> : null}
+        {page === "industries" ? <IndustriesPage /> : null}
+        {page === "services" ? <ServicesPage /> : null}
+        {page === "ai" ? <AiPage /> : null}
         {page === "home" ? (
           <>
             <Hero />

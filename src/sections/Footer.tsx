@@ -29,9 +29,9 @@ export function Footer() {
         </div>
         <div>
           <h3>Expertise</h3>
-          <a href="#markets">Industries</a>
-          <a href="#capabilities">Services</a>
-          <a href="#ai">AI & Automation</a>
+          <a href="#/industries">Industries</a>
+          <a href="#/services">Services</a>
+          <a href="#/ai">AI & Automation</a>
           <a href="#products">Products</a>
         </div>
         <div>
