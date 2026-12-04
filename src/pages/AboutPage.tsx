@@ -1,5 +1,6 @@
 import { CrystalArt } from "../components/Visuals";
 import { aboutIndustries } from "../content";
+import { Certifications } from "../sections/Certifications";
 import { Ecosystem } from "../sections/Ecosystem";
 
 const approach = [
@@ -113,20 +114,26 @@ export function AboutPage() {
         </div>
       </section>
 
+      <Certifications tone="band" />
+
       <Ecosystem />
 
       <section className="section careers-band" id="careers" aria-labelledby="careers-title">
         <div className="wrap reveal">
-          <p className="eyebrow light">Careers</p>
-          <h2 id="careers-title">Bring your expertise. Build what comes next.</h2>
+          <p className="eyebrow light">Careers at Ekaggata</p>
+          <h2 id="careers-title">
+            Bring your expertise.
+            <br />
+            Build what comes next.
+          </h2>
           <p>
-            Whether your interest is enterprise engineering or AI, start a conversation about future roles. Open
-            positions are not listed on this page.
+            Interested in capital markets, enterprise engineering or AI? Start a conversation about future opportunities
+            with Ekaggata.
           </p>
-          <a className="btn btn-gold" href="#/contact">
-            Start a conversation →
+          <a className="btn btn-blue" href="#/careers">
+            Explore Career Opportunities →
           </a>
-          <p className="fine">No open roles are implied.</p>
+          <p className="fine">Current vacancies and application details to be confirmed. No open roles are implied.</p>
         </div>
       </section>
     </>

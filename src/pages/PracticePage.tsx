@@ -635,57 +635,94 @@ export function ServicesPage() {
   );
 }
 
+type AiPractice = {
+  slug: string;
+  label: string;
+  crumb: string;
+  title: string;
+  lede: string;
+};
+
+const aiPractices: AiPractice[] = [
+  {
+    slug: "financial-services",
+    label: "AI for Financial Services",
+    crumb: "Home / AI & Automation",
+    title: "Intelligence that works\nwithin your business.",
+    lede: "Bring AI into real enterprise workflows, with financial services context, trusted data foundations and a practical path from possibility to adoption.",
+  },
+  {
+    slug: "generative",
+    label: "Generative AI & Agentic AI",
+    crumb: "Home / AI & Automation / Generative AI & Agentic AI",
+    title: "Knowledge-led assistants.\nCoordinated workflows.",
+    lede: "Generative AI and agentic AI for enterprise work: knowledge-led assistants and coordinated AI workflows, with financial services context and a practical path to adoption.",
+  },
+  {
+    slug: "process-automation",
+    label: "Intelligent Process Automation",
+    crumb: "Home / AI & Automation / Intelligent Process Automation",
+    title: "People, rules and\nintelligent execution.",
+    lede: "Intelligent process automation that connects people, rules and task execution inside the workflows your operations already run.",
+  },
+  {
+    slug: "product-engineering",
+    label: "AI Product Engineering",
+    crumb: "Home / AI & Automation / AI Product Engineering",
+    title: "AI-enabled products\nfor enterprise adoption.",
+    lede: "Build AI-enabled products for enterprise adoption, from the workflow and the data through integration, testing and human oversight.",
+  },
+  {
+    slug: "data",
+    label: "Data Engineering & Analytics",
+    crumb: "Home / AI & Automation / Data Engineering & Analytics",
+    title: "Trusted data.\nActionable insight.",
+    lede: "Trusted data foundations and actionable insight, so intelligent automation has something reliable to work from.",
+  },
+];
+
+const aiCards: Card[] = [
+  { index: "01", title: "Discover the opportunity", text: "Understand user needs, operational constraints and data readiness." },
+  { index: "02", title: "Design responsibly", text: "Define human oversight, security boundaries and evaluation criteria." },
+  { index: "03", title: "Engineer for adoption", text: "Build, integrate, test and iterate within enterprise environments." },
+];
+
+function aiSlug() {
+  const slug = window.location.hash.split("/")[2] ?? "";
+  return aiPractices.some((item) => item.slug === slug) ? slug : "financial-services";
+}
+
 export function AiPage() {
+  const current = aiPractices.find((item) => item.slug === aiSlug()) ?? aiPractices[0];
+
   return (
     <PracticePage
-      crumb="Home / AI & Automation"
-      title={
-        <>
-          Intelligence that works
-          <br />
-          within your business.
-        </>
-      }
-      lede="Bring AI into real enterprise workflows, with financial services context, trusted data foundations and a practical path from possibility to adoption."
+      key={current.slug}
+      crumb={current.crumb}
+      title={lines(current.title)}
+      lede={current.lede}
       art="burst"
       artLabel="Crystal financial skyline"
       navLabel="Explore AI and automation"
-      navHref="#/ai/practice-capabilities"
-      nav={[
-        { label: "AI for Financial Services", current: true },
-        { label: "Generative AI & Agentic AI", href: "#/ai/ai" },
-        { label: "Intelligent Process Automation", href: "#/ai/ai" },
-        { label: "AI Product Engineering", href: "#/ai/ai" },
-        { label: "Data Engineering & Analytics", href: "#/ai/ai" },
-      ]}
-      overviewTitle={
-        <>
-          Enterprise AI.
-          <br />
-          Grounded in your reality.
-        </>
-      }
+      navHref={`#/ai/${current.slug}`}
+      nav={aiPractices.map((item) => ({
+        label: item.label,
+        href: `#/ai/${item.slug}`,
+        current: item.slug === current.slug,
+      }))}
+      overviewTitle={lines("Enterprise AI.\nGrounded in your reality.")}
       overview="Start with the workflow, not the algorithm. We connect domain experts, data engineers and product teams to identify where intelligent automation can meaningfully support your operations."
-      cards={[
-        {
-          index: "01",
-          title: "Discover the opportunity",
-          text: "Understand user needs, operational constraints and data readiness.",
-        },
-        {
-          index: "02",
-          title: "Design responsibly",
-          text: "Define human oversight, security boundaries and evaluation criteria.",
-        },
-        {
-          index: "03",
-          title: "Engineer for adoption",
-          text: "Build, integrate, test and iterate within enterprise environments.",
-        },
-      ]}
-      related={[]}
+      cards={aiCards}
+      related={
+        current.slug === "financial-services"
+          ? []
+          : aiPractices
+              .filter((item) => item.slug !== current.slug)
+              .slice(0, 3)
+              .map((item) => ({ label: item.label, href: `#/ai/${item.slug}` }))
+      }
     >
-      <Industries />
+      <Industries exploreHref="#/contact" />
       <section className="section trust" aria-labelledby="ai-trust">
         <div className="wrap reveal">
           <p className="eyebrow light">Confidence by design</p>

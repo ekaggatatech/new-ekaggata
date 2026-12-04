@@ -32,12 +32,12 @@ export function Footer() {
           <a href="#/industries">Industries</a>
           <a href="#/services">Services</a>
           <a href="#/ai">AI & Automation</a>
-          <a href="#products">Products</a>
+          <a href="#/products">Products</a>
         </div>
         <div>
           <h3>Company</h3>
           <a href="#/about">About Us</a>
-          <a href="#/about/careers">Careers</a>
+          <a href="#/careers">Careers</a>
           <a href="#/insights">Insights</a>
           <a href="#/contact">Contact</a>
         </div>

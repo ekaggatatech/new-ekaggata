@@ -59,7 +59,13 @@ export const megaMenus = [
     text: "Enterprise AI, intelligent operations and trusted data foundations.",
     cta: "Explore AI & Automation →",
     href: "#/ai",
-    items: aiMenu.map((title) => ({ title, text: explore, href: "#/ai" })),
+    items: [
+      { title: "AI for Financial Services", text: explore, href: "#/ai/financial-services" },
+      { title: "Generative AI & Agentic AI", text: explore, href: "#/ai/generative" },
+      { title: "Intelligent Process Automation", text: explore, href: "#/ai/process-automation" },
+      { title: "AI Product Engineering", text: explore, href: "#/ai/product-engineering" },
+      { title: "Data Engineering & Analytics", text: explore, href: "#/ai/data" },
+    ],
   },
 ];
 
@@ -208,13 +214,6 @@ export const engineeringTags = [
   "QA automation",
 ];
 
-export const courses = [
-  "POSH",
-  "Information Security Awareness",
-  "Conflicts of Interest Commitment",
-  "Code of Conduct Training",
-];
-
 export const consultingPoints = [
   "Business & Functional Consulting",
   "Technology & Solution Architecture",
@@ -239,6 +238,25 @@ export const clients = [
   { name: "My Gentle Dentist", logo: "/clients/my-gentle-dentist.png" },
   { name: "Pavilion Jeans", logo: "/clients/pavilion-jeans.png" },
   { name: "Joolkart", logo: "/clients/joolkart.png" },
+];
+
+/** Sourced from the OUR CERTIFICATIONS block on ekaggata.com */
+export const certifications = [
+  {
+    name: "CMMI Level 3",
+    logo: "/certifications/cmmi-level-3.jpg",
+    source: "https://ekaggata.com/wp-content/uploads/2023/04/download-e1681129155625.jpg",
+  },
+  {
+    name: "ISO 26000:2010",
+    logo: "/certifications/iso-26000.png",
+    source: "https://ekaggata.com/wp-content/uploads/2023/04/download-1-1.png",
+  },
+  {
+    name: "ISO 27001:2013",
+    logo: "/certifications/iso-27001.png",
+    source: "https://ekaggata.com/wp-content/uploads/2023/04/ISO-27001.png",
+  },
 ];
 
 export const platformGroups = [
@@ -356,7 +374,7 @@ export const enquiryTypes = [
   },
   {
     title: "Product Demonstrations",
-    text: "Explore HourMaker or Ekaway.",
+    text: "Explore HourMaker or PDF Extractor.",
   },
 ];
 
@@ -371,9 +389,30 @@ export const aboutIndustries = [
 export const reviews = [
   {
     source: "Google",
-    href: "https://www.google.com/maps/search/?api=1&query=Ekaggata+Technologies+and+Consultancy+Services+Trifecta+Adatto+Bengaluru",
+    href: "https://www.google.com/maps/place/Ekaggata+Technologies+%26+Consultancy+Services+Private+Limited/@12.9936445,77.6993401,17z/data=!4m6!3m5!1s0x3bae11a10cfb1dd3:0x21bc19e6e65a0faf!8m2!3d12.9936445!4d77.6993401",
+    rating: 4,
+    count: 10,
     basis: "Google reviews",
-    quotes: [],
+    quotes: [
+      {
+        rating: 5,
+        quote: "Highly recommended for any company looking to grow its online presence rapidly.",
+        author: "Vinnova Dental",
+        meta: "Edited 6 days ago",
+      },
+      {
+        rating: 5,
+        quote: "Very good company",
+        author: "Harshvardhan Patil",
+        meta: "A year ago",
+      },
+      {
+        rating: 3,
+        quote: "Good",
+        author: "vikash tiwari",
+        meta: "4 years ago",
+      },
+    ],
   },
   {
     source: "AmbitionBox",

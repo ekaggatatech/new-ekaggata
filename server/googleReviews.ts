@@ -15,8 +15,9 @@ export type GoogleReviews = {
   quotes: ReviewQuote[];
 };
 
+const bengaluruPlaceId = "ChIJ0x37DKERrjsRrw9a5uYZvCE";
 const mapsHref =
-  "https://www.google.com/maps/search/?api=1&query=Ekaggata+Technologies+and+Consultancy+Services+Trifecta+Adatto+Bengaluru";
+  "https://www.google.com/maps/place/Ekaggata+Technologies+%26+Consultancy+Services+Private+Limited/@12.9936445,77.6993401,17z/data=!4m6!3m5!1s0x3bae11a10cfb1dd3:0x21bc19e6e65a0faf!8m2!3d12.9936445!4d77.6993401";
 
 const empty: GoogleReviews = {
   source: "Google",
@@ -38,11 +39,21 @@ type PlaceReview = {
 type Place = {
   id?: string;
   displayName?: { text?: string };
+  formattedAddress?: string;
   rating?: number;
   userRatingCount?: number;
   googleMapsUri?: string;
   reviews?: PlaceReview[];
 };
+
+function isBengaluruOffice(place: Place): boolean {
+  const name = place.displayName?.text ?? "";
+  const address = place.formattedAddress ?? "";
+  if (!/ekaggata/i.test(name)) return false;
+  if (/noida|ghaziabad/i.test(address)) return false;
+  if (!address) return true;
+  return /bengaluru|bangalore|karnataka|trifecta|mahadevapura|560048/i.test(address);
+}
 
 let cached: { at: number; value: GoogleReviews } | null = null;
 
@@ -107,62 +118,26 @@ export async function loadGoogleReviews(apiKey: string): Promise<GoogleReviews> 
   if (!apiKey) return empty;
   if (cached && Date.now() - cached.at < 60 * 60 * 1000) return cached.value;
 
-  const headers = {
-    "Content-Type": "application/json",
-    "X-Goog-Api-Key": apiKey,
-    "X-Goog-FieldMask": "places.id,places.displayName,places.rating,places.userRatingCount,places.googleMapsUri",
-  };
-  const search = await fetch("https://places.googleapis.com/v1/places:searchText", {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      textQuery: "Ekaggata Technologies Bengaluru",
-      maxResultCount: 5,
-      locationBias: {
-        circle: {
-          center: { latitude: 12.994132, longitude: 77.699967 },
-          radius: 2000,
-        },
+  const details = await readPlace(
+    await fetch(`https://places.googleapis.com/v1/places/${bengaluruPlaceId}?languageCode=en`, {
+      headers: {
+        "X-Goog-Api-Key": apiKey,
+        "X-Goog-FieldMask": "id,displayName,formattedAddress,rating,userRatingCount,googleMapsUri,reviews",
       },
     }),
-  });
-  if (!search.ok) throw new Error(`Google Places search responded ${search.status}`);
-  const found = (await search.json()) as { places?: Place[] };
-  const place = found.places?.find(
-    (item) =>
-      /ekaggata/i.test(item.displayName?.text ?? "") &&
-      typeof item.rating === "number" &&
-      typeof item.userRatingCount === "number",
   );
-  if (!place?.id || typeof place.rating !== "number" || typeof place.userRatingCount !== "number") return empty;
+  if (!isBengaluruOffice({ ...details, displayName: details.displayName ?? { text: "Ekaggata" } })) return empty;
+  if (typeof details.rating !== "number" || typeof details.userRatingCount !== "number") return empty;
 
-  let reviews = place.reviews;
-  try {
-    const details = await readPlace(
-      await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(place.id)}`, {
-        headers: {
-          "X-Goog-Api-Key": apiKey,
-          "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,reviews",
-        },
-      }),
-    );
-    reviews = details.reviews ?? reviews;
-    place.rating = details.rating ?? place.rating;
-    place.userRatingCount = details.userRatingCount ?? place.userRatingCount;
-    place.googleMapsUri = details.googleMapsUri ?? place.googleMapsUri;
-  } catch {
-    reviews = place.reviews;
-  }
-
-  const href = place.googleMapsUri || mapsHref;
-  let quotes = quotesFrom({ reviews }, href);
-  if (quotes.length === 0) quotes = await legacyQuotes(apiKey, place.id, href);
+  const href = details.googleMapsUri || mapsHref;
+  let quotes = quotesFrom(details, href);
+  if (quotes.length === 0) quotes = await legacyQuotes(apiKey, details.id || bengaluruPlaceId, href);
   const value: GoogleReviews = {
     source: "Google",
     href,
-    basis: "Google reviews",
-    rating: place.rating,
-    count: place.userRatingCount,
+    basis: "Bengaluru reviews",
+    rating: details.rating,
+    count: details.userRatingCount,
     quotes,
   };
   cached = { at: Date.now(), value };

@@ -67,7 +67,7 @@ function nextQuote(source: string, quotes: Quote[]): Quote | null {
 export function Reviews() {
   const [platforms, setPlatforms] = useState<Platform[]>(reviews);
   const [googleState, setGoogleState] = useState<"loading" | "ready" | "unavailable">("loading");
-  const [spotlight] = useState(() =>
+  const [spotlight, setSpotlight] = useState<Record<string, Quote | null>>(() =>
     Object.fromEntries(
       reviews
         .filter((review) => review.source !== "Google")
@@ -85,7 +85,22 @@ export function Reviews() {
       })
       .then((google) => {
         if (!active) return;
-        setPlatforms(reviews.map((item) => (item.source === "Google" ? { ...item, ...google, quotes: google.quotes ?? [] } : item)));
+        const stored = reviews.find((item) => item.source === "Google");
+        const quotes = google.quotes?.length ? google.quotes : (stored?.quotes ?? []);
+        setPlatforms(
+          reviews.map((item) => {
+            if (item.source !== "Google") return item;
+            return {
+              ...item,
+              ...google,
+              href: google.href || item.href,
+              rating: typeof google.rating === "number" ? google.rating : item.rating,
+              count: typeof google.count === "number" ? google.count : item.count,
+              quotes,
+            };
+          }),
+        );
+        setSpotlight((current) => ({ ...current, Google: nextQuote("Google", quotes) }));
         setGoogleState(typeof google.rating === "number" ? "ready" : "unavailable");
       })
       .catch((error: unknown) => {
@@ -120,7 +135,7 @@ export function Reviews() {
         </div>
         <div className="review-board">
           {platforms.map((review) => {
-            const featured = review.source === "Google" ? null : spotlight[review.source];
+            const featured = spotlight[review.source];
             return (
               <div className="review-col" key={review.source}>
                 <a className="review reveal" href={review.href} target="_blank" rel="noreferrer">
@@ -151,24 +166,6 @@ export function Reviews() {
                     </>
                   ) : null}
                 </a>
-                {review.source === "Google"
-                  ? review.quotes.map((item) => (
-                      <a
-                        className="quote reveal"
-                        href={item.href ?? review.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        key={`${review.source}-${item.author}-${item.meta}`}
-                      >
-                        <Stars rating={item.rating} />
-                        <blockquote>{item.quote}</blockquote>
-                        <footer>
-                          <strong>{item.author}</strong>
-                          <span>{item.meta}</span>
-                        </footer>
-                      </a>
-                    ))
-                  : null}
               </div>
             );
           })}

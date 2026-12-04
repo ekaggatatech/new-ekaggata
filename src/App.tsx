@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { AboutPage } from "./pages/AboutPage";
+import { CareersPage } from "./pages/CareersPage";
 import { AiPage, IndustriesPage, ServicesPage } from "./pages/PracticePage";
+import { ProductsPage } from "./pages/ProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { InsightsPage } from "./pages/InsightsPage";
 import { readRoute, type PageName } from "./route";
 import { Capabilities } from "./sections/Capabilities";
+import { Certifications } from "./sections/Certifications";
 import { Clients } from "./sections/Clients";
 import { ContactBand } from "./sections/ContactBand";
 import { Ecosystem } from "./sections/Ecosystem";
@@ -69,6 +72,8 @@ export default function App() {
         {page === "industries" ? <IndustriesPage /> : null}
         {page === "services" ? <ServicesPage /> : null}
         {page === "ai" ? <AiPage /> : null}
+        {page === "products" ? <ProductsPage /> : null}
+        {page === "careers" ? <CareersPage /> : null}
         {page === "home" ? (
           <>
             <Hero />
@@ -79,6 +84,7 @@ export default function App() {
             <Industries />
             <Outcomes />
             <Clients />
+            <Certifications />
             <Technology />
             <Engagements />
             <Ecosystem />

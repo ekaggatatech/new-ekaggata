@@ -21,7 +21,7 @@ function middleware(apiKey: () => string): Connect.NextHandleFunction {
       res.end(
         JSON.stringify({
           source: "Google",
-          href: "https://www.google.com/maps/search/?api=1&query=Ekaggata+Technologies+and+Consultancy+Services+Trifecta+Adatto+Bengaluru",
+          href: "https://www.google.com/maps/place/Ekaggata+Technologies+%26+Consultancy+Services+Private+Limited/@12.9936445,77.6993401,17z/data=!4m6!3m5!1s0x3bae11a10cfb1dd3:0x21bc19e6e65a0faf!8m2!3d12.9936445!4d77.6993401",
           basis: "Google reviews",
           rating: null,
           count: null,

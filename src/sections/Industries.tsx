@@ -1,6 +1,6 @@
 import { aiCapabilities } from "../content";
 
-export function Industries() {
+export function Industries({ exploreHref = "mailto:sales@ekaggata.com" }: { exploreHref?: string }) {
   return (
     <section className="section" id="ai" aria-labelledby="ai-title">
       <div className="wrap">
@@ -24,7 +24,7 @@ export function Industries() {
               </div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <a className="more" href="mailto:sales@ekaggata.com">
+              <a className="more" href={exploreHref}>
                 Explore capability →
               </a>
             </article>

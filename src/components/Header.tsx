@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { megaMenus } from "../content";
 
 const links = [
-  { label: "Products", href: "#products" },
+  { label: "Products", href: "#/products" },
   { label: "Insights", href: "#/insights" },
   { label: "About Us", href: "#/about" },
-  { label: "Careers", href: "#/about/careers" },
+  { label: "Careers", href: "#/careers" },
 ];
 
 export function Header() {
