@@ -7,22 +7,21 @@ import { ProductsPage } from "./pages/ProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { InsightsPage } from "./pages/InsightsPage";
 import { readRoute, type PageName } from "./route";
+import { AiEngineering } from "./sections/AiEngineering";
 import { Capabilities } from "./sections/Capabilities";
 import { Certifications } from "./sections/Certifications";
-import { Clients } from "./sections/Clients";
 import { ContactBand } from "./sections/ContactBand";
-import { Ecosystem } from "./sections/Ecosystem";
-import { Engagements } from "./sections/Engagements";
+import { CultureBand } from "./sections/CultureBand";
 import { Footer } from "./sections/Footer";
 import { Hero } from "./sections/Hero";
-import { Industries } from "./sections/Industries";
+import { HourMakerShowcase } from "./sections/HourMakerShowcase";
+import { IndustriesServe } from "./sections/IndustriesServe";
 import { Insights } from "./sections/Insights";
-import { Intro } from "./sections/Intro";
-import { Outcomes } from "./sections/Outcomes";
-import { Reviews } from "./sections/Reviews";
-import { Services } from "./sections/Services";
-import { Specialisation } from "./sections/Specialisation";
-import { Technology } from "./sections/Technology";
+import { InvestmentBanking } from "./sections/InvestmentBanking";
+import { NumbersBand } from "./sections/NumbersBand";
+import { TechEcosystem } from "./sections/TechEcosystem";
+import { TrustStrip } from "./sections/TrustStrip";
+import { WhyEkaggata } from "./sections/WhyEkaggata";
 import { usePageMotion } from "./usePageMotion";
 
 export default function App() {
@@ -77,19 +76,18 @@ export default function App() {
         {page === "home" ? (
           <>
             <Hero />
-            <Intro />
+            <TrustStrip />
             <Capabilities />
-            <Services />
-            <Specialisation />
-            <Industries />
-            <Outcomes />
-            <Clients />
-            <Certifications />
-            <Technology />
-            <Engagements />
-            <Ecosystem />
+            <TechEcosystem />
+            <AiEngineering />
+            <InvestmentBanking />
+            <HourMakerShowcase />
+            <IndustriesServe />
+            <WhyEkaggata />
+            <NumbersBand />
             <Insights />
-            <Reviews />
+            <CultureBand />
+            <Certifications />
             <ContactBand />
           </>
         ) : null}

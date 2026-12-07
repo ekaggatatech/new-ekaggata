@@ -8,7 +8,7 @@ export function Footer() {
           <a className="logo" href="#top">
             <img src="/ekaggata-logo.png" alt="Ekaggata — think beyond" />
           </a>
-          <p>Specialist financial technology and enterprise technology expertise. From strategy to delivery.</p>
+          <p>Enterprise technology consulting, AI engineering, investment banking operations and SaaS products. Think beyond.</p>
           <p style={{ marginTop: 12 }}>
             <a href="https://www.ekaggata.com">www.ekaggata.com</a>
           </p>

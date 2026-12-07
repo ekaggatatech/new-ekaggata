@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { megaMenus } from "../content";
 
 const links = [
-  { label: "Products", href: "#/products" },
-  { label: "Insights", href: "#/insights" },
   { label: "About Us", href: "#/about" },
+  { label: "Insights", href: "#/insights" },
   { label: "Careers", href: "#/careers" },
 ];
 
@@ -124,8 +123,8 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn btn-gold" href="#/contact">
-          Let’s Talk →
+        <a className="btn btn-primary" href="#/contact">
+          Let&apos;s Connect
         </a>
         <button className="menu-button" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
           {open ? "Close" : "Menu"}

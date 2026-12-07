@@ -15,9 +15,22 @@ export const aiMenu = [
   "Data Engineering & Analytics",
 ];
 
-const explore = "Explore our expertise";
-
 export const megaMenus = [
+  {
+    id: "capabilities-menu",
+    label: "Capabilities",
+    eyebrow: "What We Do",
+    title: "Four capabilities. One partner.",
+    text: "Consulting, AI engineering, investment banking operations and enterprise products.",
+    cta: "Explore Capabilities →",
+    href: "#capabilities",
+    items: [
+      { title: "IT Consulting & Enterprise Tech", text: "Platforms, cloud & application architecture", href: "#/services" },
+      { title: "AI & Digital Engineering", text: "Generative AI, agents & intelligent workflows", href: "#/ai" },
+      { title: "Investment Banking Operations", text: "Trade lifecycle, settlement & regulatory ops", href: "#/industries/investment-banking" },
+      { title: "Managed Services", text: "24/7 BFSI production & platform support", href: "#/services" },
+    ],
+  },
   {
     id: "industries-menu",
     label: "Industries",
@@ -27,44 +40,23 @@ export const megaMenus = [
     cta: "Explore Industries →",
     href: "#/industries",
     items: [
-      { title: "Capital Markets", text: explore, href: "#/industries/capital-markets" },
-      { title: "Investment Banking Operations", text: explore, href: "#/industries/investment-banking" },
-      { title: "Banking & Financial Services", text: explore, href: "#/industries/banking" },
-      { title: "Asset & Wealth Management", text: explore, href: "#/industries/asset-wealth" },
-      { title: "Fintech & Financial Technology", text: explore, href: "#/industries/fintech" },
+      { title: "Banking & Financial Services", text: "Explore our expertise", href: "#/industries/banking" },
+      { title: "Capital Markets", text: "Explore our expertise", href: "#/industries/capital-markets" },
+      { title: "Global Capability Centres", text: "Explore our expertise", href: "#/industries" },
+      { title: "Enterprise Businesses", text: "Explore our expertise", href: "#/products" },
     ],
   },
   {
-    id: "services-menu",
-    label: "Services",
-    eyebrow: "Explore Services",
-    title: "Specialist expertise. End-to-end.",
-    text: "Connect business priorities with technology and delivery capabilities.",
-    cta: "Explore Services →",
-    href: "#/services",
+    id: "products-menu",
+    label: "Products",
+    eyebrow: "Built by Ekaggata",
+    title: "Enterprise software products.",
+    text: "Proprietary platforms designed, developed and owned by Ekaggata.",
+    cta: "Explore Products →",
+    href: "#/products",
     items: [
-      { title: "Capital Markets Consulting", text: explore, href: "#/services/capital-markets-consulting" },
-      { title: "Investment Banking Operations", text: explore, href: "#/services/investment-banking" },
-      { title: "Digital Engineering & Product Development", text: explore, href: "#/services/digital-engineering" },
-      { title: "Enterprise Platforms & Integration", text: explore, href: "#/services/enterprise-platforms" },
-      { title: "Technology & Business Consulting", text: explore, href: "#/services/technology-consulting" },
-      { title: "Staff Augmentation", text: explore, href: "#/services/staff-augmentation" },
-    ],
-  },
-  {
-    id: "ai-menu",
-    label: "AI & Automation",
-    eyebrow: "Explore AI & Automation",
-    title: "Intelligence with purpose.",
-    text: "Enterprise AI, intelligent operations and trusted data foundations.",
-    cta: "Explore AI & Automation →",
-    href: "#/ai",
-    items: [
-      { title: "AI for Financial Services", text: explore, href: "#/ai/financial-services" },
-      { title: "Generative AI & Agentic AI", text: explore, href: "#/ai/generative" },
-      { title: "Intelligent Process Automation", text: explore, href: "#/ai/process-automation" },
-      { title: "AI Product Engineering", text: explore, href: "#/ai/product-engineering" },
-      { title: "Data Engineering & Analytics", text: explore, href: "#/ai/data" },
+      { title: "HourMaker", text: "Enterprise Workforce SaaS", href: "#/products/hourmaker" },
+      { title: "PDF Extractor", text: "Document intelligence", href: "#/products/pdf-extractor" },
     ],
   },
 ];
@@ -490,4 +482,130 @@ export const addresses = [
     label: "Registered office, India",
     lines: ["Sector 16, Greater Noida, Uttar Pradesh 201301"],
   },
+];
+
+export const stitchCapabilities = [
+  {
+    index: "01 / CONSULTING",
+    title: "IT Consulting & Enterprise Technology",
+    text: "Delivering specialist functional and technical expertise across enterprise platforms, applications and technology ecosystems.",
+    tags: ["Enterprise Platforms", "Technology Consulting", "Application Development", "Cloud", "Quality Engineering"],
+    href: "#technology",
+    cta: "Explore IT Consulting →",
+    tone: "default" as const,
+    icon: "IT",
+  },
+  {
+    index: "02 / ENGINEERING",
+    title: "AI & Digital Engineering",
+    text: "Building intelligent applications, automating complex workflows and transforming business processes through AI-driven engineering.",
+    tags: ["Generative AI", "Agentic AI", "Intelligent Automation", "Data Engineering", "AI Integration"],
+    href: "#ai-engineering",
+    cta: "Explore AI Solutions →",
+    tone: "navy" as const,
+    icon: "AI",
+  },
+  {
+    index: "03 / OPERATIONS",
+    title: "Investment Banking Operations",
+    text: "Supporting financial institutions across capital markets, trade lifecycle management and specialist business operations.",
+    tags: ["Trade Lifecycle", "Capital Markets", "Reconciliation", "Financial Operations", "Regulatory Reporting"],
+    href: "#investment-banking",
+    cta: "Explore Banking Operations →",
+    tone: "teal" as const,
+    icon: "IB",
+  },
+  {
+    index: "04 / PRODUCTS",
+    title: "Enterprise Software Products",
+    text: "Developing proprietary enterprise software that simplifies operations, improves workforce productivity and enables businesses to scale.",
+    tags: ["HourMaker", "Workforce Management", "SaaS", "HR Technology"],
+    href: "#hourmaker",
+    cta: "Discover Our Products →",
+    tone: "default" as const,
+    icon: "PR",
+  },
+];
+
+export const techTabs = [
+  {
+    id: "platforms",
+    label: "Enterprise Platforms",
+    cols: "cols-5",
+    items: [
+      { eyebrow: "TREASURY & TRADING", title: "Murex", text: "MX.3 integration, workflow configuration & upgrades." },
+      { eyebrow: "CAPITAL MARKETS", title: "Finastra Summit", text: "Derivatives, fixed income & treasury consulting." },
+      { eyebrow: "TREASURY OPS", title: "Kondor", text: "Front-to-back treasury & FX trading support." },
+      { eyebrow: "CLM & KYC", title: "Fenergo", text: "Client lifecycle management & regulatory onboarding." },
+      { eyebrow: "SETTLEMENT", title: "Gloss", text: "Multi-market securities clearing & settlement." },
+    ],
+  },
+  {
+    id: "appdev",
+    label: "Application Engineering",
+    cols: "cols-7",
+    items: [
+      { eyebrow: "BACKEND", title: "Java", text: "" },
+      { eyebrow: "ENTERPRISE", title: ".NET", text: "" },
+      { eyebrow: "AI & DATA", title: "Python", text: "" },
+      { eyebrow: "FRONTEND", title: "React", text: "" },
+      { eyebrow: "FRONTEND", title: "Angular", text: "" },
+      { eyebrow: "WEB", title: "JavaScript", text: "" },
+      { eyebrow: "DATABASE", title: "SQL", text: "" },
+    ],
+  },
+  {
+    id: "cloud",
+    label: "Cloud & DevOps",
+    cols: "cols-4",
+    items: [
+      { eyebrow: "CLOUD", title: "AWS", text: "Cloud-native architecture, ECS, Lambda & FinOps." },
+      { eyebrow: "CLOUD", title: "Microsoft Azure", text: "Enterprise Azure workloads, AKS & hybrid identity." },
+      { eyebrow: "CONTAINERS", title: "Kubernetes & Docker", text: "Resilient microservices orchestration at scale." },
+      { eyebrow: "AUTOMATION", title: "CI/CD & Terraform", text: "Infrastructure as code and release governance." },
+    ],
+  },
+  {
+    id: "data",
+    label: "Data & Analytics",
+    cols: "cols-3",
+    items: [
+      { eyebrow: "BI & REPORTING", title: "Power BI", text: "Executive KPI dashboards and regulatory reporting." },
+      { eyebrow: "VISUALISATION", title: "Tableau", text: "Interactive risk, liquidity and operations analytics." },
+      { eyebrow: "DATA PREP", title: "Alteryx", text: "Automated reconciliation and ETL data pipelines." },
+    ],
+  },
+  {
+    id: "ai",
+    label: "Artificial Intelligence",
+    cols: "cols-3",
+    items: [
+      { eyebrow: "LLMS & RAG", title: "Enterprise GenAI", text: "Secure retrieval-augmented generation on private data." },
+      { eyebrow: "ORCHESTRATION", title: "Agentic Workflows", text: "Multi-step autonomous agents with audit trails." },
+      { eyebrow: "MLOPS", title: "Azure AI & Python ML", text: "Production model evaluation, guardrails & telemetry." },
+    ],
+  },
+  {
+    id: "qe",
+    label: "Quality Engineering",
+    cols: "cols-3",
+    items: [
+      { eyebrow: "AUTOMATION", title: "Playwright & Selenium", text: "End-to-end regression suites for web & trading UIs." },
+      { eyebrow: "PERFORMANCE", title: "JMeter & Load Testing", text: "High-throughput validation for market peaks." },
+      { eyebrow: "GOVERNANCE", title: "BFSI Release QA", text: "Automated reconciliation and compliance sign-off." },
+    ],
+  },
+];
+
+export const homeIndustries = [
+  { title: "Investment Banking", text: "Front-to-back trade lifecycle, derivatives platforms, and regulatory operations.", href: "#/industries/investment-banking" },
+  { title: "Banking & Financial Services", text: "Core modernisation, client lifecycle onboarding, and 24/7 production resilience.", href: "#/industries/banking" },
+  { title: "Global Capability Centres", text: "Dedicated specialist pods scaling engineering, QA, and platform delivery.", href: "#/industries" },
+  { title: "Enterprise Businesses", text: "Custom AI engineering, cloud migration, and HourMaker workforce SaaS.", href: "#/products" },
+];
+
+export const homeCaseStudies = [
+  { domain: "CAPITAL MARKETS", title: "Capital Markets Technology Transformation", text: "Illustrative engagement: modernising post-trade reconciliation and platform workflows for institutional banking." },
+  { domain: "AI ENGINEERING", title: "Intelligent Business Process Automation", text: "Illustrative engagement: deploying governed AI workflows to streamline enterprise exception handling." },
+  { domain: "GLOBAL DELIVERY", title: "Scaling Technology Delivery for Global Enterprises", text: "Illustrative engagement: building cross-functional engineering and QA pods across Bengaluru and Noida." },
 ];
