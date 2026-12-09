@@ -7,9 +7,13 @@ export function Ecosystem() {
   return (
     <section className="section" id="tools" aria-labelledby="tools-title">
       <div className="wrap">
-        <div className="reveal">
-          <p className="eyebrow">Technology & platform expertise</p>
-          <h2 id="tools-title">The tools to connect ambition with execution.</h2>
+        <div className="section-head reveal">
+          <p className="eyebrow mono">Technology Ecosystem</p>
+          <h2 id="tools-title">The Tools to Connect Ambition With Execution.</h2>
+          <p className="lede">
+            Platform and engineering expertise across capital markets systems, modern stacks and enterprise
+            infrastructure.
+          </p>
         </div>
         <div className="stack-groups">
           {platformGroups.map((group, index) => (
@@ -32,7 +36,9 @@ export function Ecosystem() {
             </div>
           ))}
         </div>
-        <p className="disclaimer reveal">Technology names indicate areas of expertise. No certification or partnership is implied.</p>
+        <p className="disclaimer reveal">
+          Technology names indicate areas of expertise. No certification or partnership is implied.
+        </p>
       </div>
     </section>
   );

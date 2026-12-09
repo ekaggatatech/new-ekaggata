@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { enquiryTypes } from "../content";
+import { addresses, enquiryTypes } from "../content";
 
 const empty = {
   firstName: "",
@@ -34,21 +34,25 @@ export function ContactPage() {
       <section className="page-hero" aria-labelledby="contact-page-title">
         <div className="wrap">
           <p className="crumb">Home / Contact</p>
+          <p className="eyebrow light">Partner With Ekaggata</p>
           <h1 id="contact-page-title">
-            The next conversation
-            <br />
-            could change what’s next.
+            Let&apos;s Build What&apos;s Next.
           </h1>
-          <p>Tell us what you are working on. We’ll help you connect with the right expertise.</p>
+          <p>
+            Whether you are transforming technology, scaling operations or exploring AI-driven innovation, tell us what
+            you are working on.
+          </p>
         </div>
       </section>
 
       <section className="section" aria-labelledby="help-title">
         <div className="wrap contact-layout">
           <div>
-            <p className="eyebrow">Let’s talk</p>
-            <h2 id="help-title">How can we help?</h2>
-            <p className="lede">Choose the conversation that best matches your needs.</p>
+            <div className="section-head">
+              <p className="eyebrow mono">Let&apos;s Talk</p>
+              <h2 id="help-title">How Can We Help?</h2>
+              <p className="lede">Choose the conversation that best matches your needs.</p>
+            </div>
             <div className="help-list">
               {enquiryTypes.map((item) => (
                 <button
@@ -65,10 +69,21 @@ export function ContactPage() {
                 </button>
               ))}
             </div>
+            <div className="contact-offices">
+              {addresses.map((office) => (
+                <div key={office.label}>
+                  <p className="eyebrow mono">{office.label}</p>
+                  {office.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <form className="enquiry" onSubmit={submit}>
-            <h3>Tell us about your requirements</h3>
+            <p className="eyebrow mono">Enquiry Form</p>
+            <h3>Tell Us About Your Requirements</h3>
             <p className="fine">Fields marked * are required.</p>
             <div className="form-row">
               <label>
@@ -131,8 +146,8 @@ export function ContactPage() {
                 onChange={(event) => update("requirements", event.target.value)}
               />
             </label>
-            <button className="btn btn-blue" type="submit">
-              Send enquiry →
+            <button className="btn btn-primary" type="submit">
+              Send Enquiry →
             </button>
             {sent ? (
               <p role="status">Your email draft to sales@ekaggata.com is ready. Send it to start the conversation.</p>

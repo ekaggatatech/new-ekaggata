@@ -18,10 +18,28 @@ export function CultureBand() {
               Build Your Career With Us →
             </a>
           </div>
-          <div className="culture-collage reveal" aria-hidden="true">
-            <div className="culture-tile wide" />
-            <div className="culture-tile tall" />
-            <div className="culture-tile full" />
+          <div className="culture-collage reveal">
+            <div className="culture-tile wide">
+              <img
+                src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Team collaboration at Ekaggata"
+                loading="lazy"
+              />
+            </div>
+            <div className="culture-tile tall">
+              <img
+                src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Engineers working on enterprise technology"
+                loading="lazy"
+              />
+            </div>
+            <div className="culture-tile full">
+              <img
+                src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Modern workplace and team discussion"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </div>

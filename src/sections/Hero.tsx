@@ -1,6 +1,12 @@
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-bg" aria-hidden="true">
+        <img
+          src="https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg?auto=compress&cs=tinysrgb&w=1600"
+          alt=""
+        />
+      </div>
       <div className="hero-grid">
         <div className="hero-copy reveal">
           <p className="eyebrow light">Consulting · Engineering · Operations · Products</p>

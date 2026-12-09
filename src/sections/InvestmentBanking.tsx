@@ -39,7 +39,13 @@ export function InvestmentBanking() {
               Explore Financial Services Expertise →
             </a>
           </div>
-          <div className="ib-photo" role="img" aria-label="Capital markets and financial district" />
+          <div className="ib-photo">
+            <img
+              src="https://images.pexels.com/photos/302769/pexels-photo-302769.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Financial district glass skyscrapers representing capital markets expertise"
+              loading="lazy"
+            />
+          </div>
         </div>
         <div className="lifecycle-strip reveal">
           <div className="lifecycle-strip-head">

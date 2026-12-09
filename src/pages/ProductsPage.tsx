@@ -144,21 +144,30 @@ function Catalog() {
       <section className="catalog-hero" aria-labelledby="products-title">
         <div className="wrap">
           <p className="crumb">Home / Products</p>
+          <p className="eyebrow light">Built by Ekaggata</p>
           <h1 id="products-title">
-            Platforms for the way
+            Platforms for the Way
             <br />
-            your business works.
+            Your Business Works.
           </h1>
           <p className="lede">
-            Explore Ekaggata’s workforce and document platforms — built with enterprise needs in mind.
+            Explore Ekaggata’s workforce and document platforms — designed, developed and owned for enterprise needs.
           </p>
+          <div className="hero-actions">
+            <a className="btn btn-blue" href="#/products/hourmaker">
+              Explore HourMaker →
+            </a>
+            <a className="btn btn-line" href="#platforms-title">
+              View All Products →
+            </a>
+          </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="platforms-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Products & platforms</p>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Products & Platforms</p>
             <h2 id="platforms-title">Technology We Build</h2>
             <p className="lede">Purpose-built platforms that bring people, work and documents together.</p>
           </div>
@@ -167,8 +176,13 @@ function Catalog() {
               <PreviewCard preview={hourmakerPreview} note="" />
               <h3>HourMaker</h3>
               <p>Workforce and HR operations platform.</p>
-              <p className="tags">Time tracking / Leave / Recruitment / Onboarding</p>
-              <a className="btn btn-blue" href="#/products/hourmaker">
+              <div className="cap-tags">
+                <span className="tag accent">HourMaker</span>
+                <span className="tag">Time tracking</span>
+                <span className="tag">Leave</span>
+                <span className="tag">Recruitment</span>
+              </div>
+              <a className="btn btn-primary" href="#/products/hourmaker">
                 Explore Product →
               </a>
             </article>
@@ -176,8 +190,12 @@ function Catalog() {
               <ExtractorPreview />
               <h3>PDF Extractor</h3>
               <p>Turn a batch of PDFs into a table of the fields you name.</p>
-              <p className="tags">Batch upload / Plain-language fields / CSV & XLSX</p>
-              <a className="btn btn-blue" href="#/products/pdf-extractor">
+              <div className="cap-tags">
+                <span className="tag">Batch upload</span>
+                <span className="tag">Plain-language fields</span>
+                <span className="tag">CSV & XLSX</span>
+              </div>
+              <a className="btn btn-primary" href="#/products/pdf-extractor">
                 Explore Product →
               </a>
             </article>
@@ -187,21 +205,24 @@ function Catalog() {
 
       <section className="section band" aria-labelledby="philosophy-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Our product philosophy</p>
-            <h2 id="philosophy-title">Real workflows. Thoughtful engineering.</h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Our Product Philosophy</p>
+            <h2 id="philosophy-title">Real Workflows. Thoughtful Engineering.</h2>
           </div>
           <div className="philosophy">
-            <article className="reveal">
-              <h3>People first</h3>
+            <article className="approach-card reveal">
+              <p className="eyebrow mono">01</p>
+              <h3>People First</h3>
               <p>Design around the teams who use the platform every day.</p>
             </article>
-            <article className="reveal">
-              <h3>Connected thinking</h3>
+            <article className="approach-card reveal">
+              <p className="eyebrow mono">02</p>
+              <h3>Connected Thinking</h3>
               <p>Consider data, integrations and business workflows together.</p>
             </article>
-            <article className="reveal">
-              <h3>Room to evolve</h3>
+            <article className="approach-card reveal">
+              <p className="eyebrow mono">03</p>
+              <h3>Room to Evolve</h3>
               <p>Build an extensible foundation for changing business needs.</p>
             </article>
           </div>
@@ -210,15 +231,20 @@ function Catalog() {
 
       <section className="section cta" aria-labelledby="products-cta">
         <div className="wrap reveal">
-          <p className="eyebrow light">Let’s move forward</p>
-          <h2 id="products-cta">Let’s Build Your Next Solution</h2>
+          <p className="eyebrow light">Partner With Ekaggata</p>
+          <h2 id="products-cta">Let&apos;s Build What&apos;s Next.</h2>
           <p>
-            Whether you are transforming financial operations, developing enterprise technology or looking for specialist
-            expertise, let’s start a conversation.
+            Whether you are transforming technology, scaling operations or exploring product platforms, Ekaggata is ready
+            to partner with you.
           </p>
-          <a className="btn btn-blue" href="#/contact">
-            Let’s Talk to Our Experts →
-          </a>
+          <div className="cta-actions">
+            <a className="btn btn-blue" href="mailto:sales@ekaggata.com">
+              Talk to Our Experts →
+            </a>
+            <a className="btn btn-line" href="#/contact">
+              Request a Demo →
+            </a>
+          </div>
         </div>
       </section>
     </>
@@ -271,13 +297,18 @@ function ProductDetail({
           <p className="crumb">Home / Products / {name}</p>
           <div className="product-split">
             <div>
-              <p className="eyebrow">{kicker}</p>
+              <p className="eyebrow mono">{kicker}</p>
               <p className="product-name">{name}</p>
               <h1 id="product-title">{title}</h1>
               <p className="lede">{lede}</p>
-              <a className="btn btn-blue" href="#/contact">
-                Request a Demonstration →
-              </a>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#/contact">
+                  Request a Demonstration →
+                </a>
+                <a className="btn btn-ghost" href="#/products">
+                  All Products →
+                </a>
+              </div>
             </div>
             {visual ?? <PreviewCard preview={preview} note={previewNote} />}
           </div>
@@ -287,14 +318,14 @@ function ProductDetail({
 
       <section className="section" aria-labelledby="highlights-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Product highlights</p>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Product Highlights</p>
             <h2 id="highlights-title">{highlightsTitle}</h2>
           </div>
           <div className="feature-grid">
             {features.map((feature) => (
               <article className="feature-card reveal" key={feature.title}>
-                <small>{feature.index}</small>
+                <p className="eyebrow mono">{feature.index}</p>
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
               </article>
@@ -306,8 +337,8 @@ function ProductDetail({
       {modules ? (
         <section className="section band" aria-labelledby="modules-title">
           <div className="wrap">
-            <div className="reveal">
-              <p className="eyebrow">{modulesEyebrow}</p>
+            <div className="section-head reveal">
+              <p className="eyebrow mono">{modulesEyebrow}</p>
               <h2 id="modules-title">{modulesTitle}</h2>
             </div>
             <div className="module-grid">
@@ -325,9 +356,9 @@ function ProductDetail({
       {roles ? (
         <section className="section" aria-labelledby="roles-title">
           <div className="wrap">
-            <div className="reveal">
-              <p className="eyebrow">Role-based access</p>
-              <h2 id="roles-title">Each role sees the work that belongs to it.</h2>
+            <div className="section-head reveal">
+              <p className="eyebrow mono">Role-Based Access</p>
+              <h2 id="roles-title">Each Role Sees the Work That Belongs to It.</h2>
             </div>
             <div className="role-grid">
               {roles.map((role) => (
@@ -343,20 +374,17 @@ function ProductDetail({
 
       <section className={modules && !roles ? "section" : "section band"} aria-labelledby="journey-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">{journeyEyebrow}</p>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">{journeyEyebrow}</p>
             <h2 id="journey-title">{journeyTitle}</h2>
           </div>
-          <div className="steps journey">
+          <div className="practice-steps">
             {stages.map((stage) => (
-              <div className="step reveal" key={stage.title}>
-                <div className="step-top">
-                  <small>{stage.index}</small>
-                  <span className="line" aria-hidden="true" />
-                </div>
-                <strong>{stage.title}</strong>
+              <article className="practice-step reveal" key={stage.title}>
+                <p className="eyebrow mono">{stage.index}</p>
+                <h3>{stage.title}</h3>
                 {stage.text ? <p>{stage.text}</p> : null}
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -364,9 +392,9 @@ function ProductDetail({
 
       <section className={modules && !roles ? "section band" : "section"} aria-labelledby="questions-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Start with a conversation</p>
-            <h2 id="questions-title">Explore the right fit for your organisation.</h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Start With a Conversation</p>
+            <h2 id="questions-title">Explore the Right Fit for Your Organisation.</h2>
           </div>
           <div className="faq-list">
             {faqs.map((item) => (
@@ -381,11 +409,17 @@ function ProductDetail({
 
       <section className="section cta" aria-labelledby="demo-title">
         <div className="wrap reveal">
-          <h2 id="demo-title">See what {name} could mean for your team.</h2>
+          <p className="eyebrow light">Request a Demo</p>
+          <h2 id="demo-title">See What {name} Could Mean for Your Team.</h2>
           <p>Let’s explore your workflows, priorities and platform requirements.</p>
-          <a className="btn btn-blue" href="#/contact">
-            Request a Demonstration →
-          </a>
+          <div className="cta-actions">
+            <a className="btn btn-blue" href="#/contact">
+              Request a Demonstration →
+            </a>
+            <a className="btn btn-line" href="mailto:sales@ekaggata.com">
+              Talk to Our Experts →
+            </a>
+          </div>
         </div>
       </section>
     </>

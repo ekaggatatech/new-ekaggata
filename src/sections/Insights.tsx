@@ -16,7 +16,9 @@ export function Insights() {
         <div className="case-grid">
           {homeCaseStudies.map((item) => (
             <article className="home-case reveal" key={item.title}>
-              <div className="home-case-art" aria-hidden="true" />
+              <div className="home-case-art">
+                <img src={item.image} alt={item.alt} loading="lazy" />
+              </div>
               <div className="home-case-body">
                 <div className="home-case-meta">
                   <span className="eyebrow mono">{item.domain}</span>

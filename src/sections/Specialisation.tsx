@@ -4,9 +4,9 @@ export function Specialisation() {
   return (
     <section className="section ops" id="operations" aria-labelledby="operations-title">
       <div className="wrap">
-        <div className="reveal">
-          <p className="eyebrow light">Front-to-back operations</p>
-          <h2 id="operations-title">One connected view of investment banking.</h2>
+        <div className="section-head reveal">
+          <p className="eyebrow light">Front-to-Back Operations</p>
+          <h2 id="operations-title">One Connected View of Investment Banking.</h2>
           <p className="lede">
             Bridging business functions, technology and operations across the investment banking value chain.
           </p>
@@ -15,7 +15,7 @@ export function Specialisation() {
           {offices.map((office, index) => (
             <article className="ops-card reveal" key={office.title}>
               <div className="index">
-                <span>0{index + 1}</span>
+                <span className="eyebrow light">0{index + 1}</span>
                 <span aria-hidden="true">→</span>
               </div>
               <h3>{office.title}</h3>

@@ -8,7 +8,10 @@ export function Footer() {
           <a className="logo" href="#top">
             <img src="/ekaggata-logo.png" alt="Ekaggata — think beyond" />
           </a>
-          <p>Enterprise technology consulting, AI engineering, investment banking operations and SaaS products. Think beyond.</p>
+          <p>
+            Enterprise technology consulting, AI engineering, investment banking operations and SaaS products. Think
+            beyond.
+          </p>
           <p style={{ marginTop: 12 }}>
             <a href="https://www.ekaggata.com">www.ekaggata.com</a>
           </p>
@@ -28,10 +31,10 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <h3>Expertise</h3>
-          <a href="#/industries">Industries</a>
+          <h3>Capabilities</h3>
           <a href="#/services">Services</a>
           <a href="#/ai">AI & Automation</a>
+          <a href="#/industries">Industries</a>
           <a href="#/products">Products</a>
         </div>
         <div>
@@ -42,18 +45,18 @@ export function Footer() {
           <a href="#/contact">Contact</a>
         </div>
         <div>
-          <h3>Get in touch</h3>
+          <h3>Get in Touch</h3>
           <a href="#/contact">General enquiries</a>
           <a href="#/contact">Consulting enquiries</a>
-          <a href="#/contact">Product demonstrations</a>
-          <a href="#/contact">Staff augmentation</a>
+          <a href="#/products/hourmaker">HourMaker demo</a>
+          <a href="mailto:sales@ekaggata.com">sales@ekaggata.com</a>
         </div>
       </div>
       <div className="wrap legal">
         <p>© 2026 Ekaggata Technologies. All rights reserved.</p>
         <nav aria-label="Legal">
-          <a href="#contact">Privacy Policy</a>
-          <a href="#contact">Terms & Conditions</a>
+          <a href="#/contact">Privacy Policy</a>
+          <a href="#/contact">Terms & Conditions</a>
         </nav>
       </div>
     </footer>

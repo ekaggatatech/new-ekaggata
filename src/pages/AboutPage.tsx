@@ -2,21 +2,22 @@ import { CrystalArt } from "../components/Visuals";
 import { aboutIndustries } from "../content";
 import { Certifications } from "../sections/Certifications";
 import { Ecosystem } from "../sections/Ecosystem";
+import { WhyEkaggata } from "../sections/WhyEkaggata";
 
 const approach = [
   {
     index: "01",
-    title: "Domain first",
+    title: "Domain First",
     text: "Start with the business context and the people who operate within it.",
   },
   {
     index: "02",
-    title: "Collaborative by design",
+    title: "Collaborative By Design",
     text: "Bring business, technology and delivery teams into one conversation.",
   },
   {
     index: "03",
-    title: "Execution focused",
+    title: "Execution Focused",
     text: "Translate the right ideas into clear plans and purposeful engineering.",
   },
 ];
@@ -27,25 +28,34 @@ export function AboutPage() {
       <section className="page-hero" aria-labelledby="about-page-title">
         <div className="wrap">
           <p className="crumb">Home / About Us</p>
+          <p className="eyebrow light">About Ekaggata</p>
           <h1 id="about-page-title">
-            Specialist by focus.
+            Specialist By Focus.
             <br />
-            Connected by approach.
+            Connected By Approach.
           </h1>
           <p>
             We bring deep financial services understanding and enterprise technology expertise to the challenges that
             matter to your business.
           </p>
+          <div className="hero-actions">
+            <a className="btn btn-blue" href="#/contact">
+              Talk to Our Experts →
+            </a>
+            <a className="btn btn-line" href="#capabilities">
+              Explore Capabilities →
+            </a>
+          </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="about-delivery-title">
         <div className="wrap intro-grid">
-          <div className="intro-photo reveal">
+          <div className="intro-frame reveal">
             <CrystalArt variant="city" label="Glass towers seen from below" />
           </div>
           <div className="intro-copy reveal">
-            <p className="eyebrow">Built around your business</p>
+            <p className="eyebrow mono">Built Around Your Business</p>
             <h2 id="about-delivery-title">
               Specialist Expertise.
               <br />
@@ -59,7 +69,7 @@ export function AboutPage() {
               From front-to-back investment banking operations to AI-enabled platforms, we connect domain insight,
               specialist people and disciplined delivery.
             </p>
-            <a className="btn btn-gold" href="#capabilities">
+            <a className="btn btn-primary" href="#capabilities">
               Discover Ekaggata →
             </a>
           </div>
@@ -68,9 +78,9 @@ export function AboutPage() {
 
       <section className="section band" aria-labelledby="expertise-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Our expertise</p>
-            <h2 id="expertise-title">Financial markets at our core.</h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Our Expertise</p>
+            <h2 id="expertise-title">Financial Markets at Our Core.</h2>
             <p className="lede">
               <strong>Capital Markets</strong> / <strong>Investment Banking Operations</strong>
             </p>
@@ -81,13 +91,13 @@ export function AboutPage() {
           </div>
           <div className="industry-board">
             <article className="industry-lead reveal">
-              <p className="eyebrow light">Explore industries</p>
-              <h3>Financial services. In depth.</h3>
+              <p className="eyebrow light">Explore Industries</p>
+              <h3>Financial Services. In Depth.</h3>
               <p>Domain understanding across the financial services value chain.</p>
-              <a href="#markets">Explore Industries →</a>
+              <a href="#/industries">Explore Industries →</a>
             </article>
             {aboutIndustries.map((name) => (
-              <a className="industry-card reveal" href="#markets" key={name}>
+              <a className="industry-card reveal" href="#/industries" key={name}>
                 <strong>{name}</strong>
                 <span>Explore our expertise</span>
               </a>
@@ -98,14 +108,14 @@ export function AboutPage() {
 
       <section className="section" aria-labelledby="approach-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Our approach</p>
-            <h2 id="approach-title">Understand deeply. Engineer thoughtfully. Deliver together.</h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Our Approach</p>
+            <h2 id="approach-title">Understand Deeply. Engineer Thoughtfully. Deliver Together.</h2>
           </div>
           <div className="approach-grid">
             {approach.map((item) => (
               <article className="approach-card reveal" key={item.index}>
-                <p className="eyebrow">{item.index}</p>
+                <p className="eyebrow mono">{item.index}</p>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </article>
@@ -114,17 +124,17 @@ export function AboutPage() {
         </div>
       </section>
 
+      <WhyEkaggata />
       <Certifications tone="band" />
-
       <Ecosystem />
 
       <section className="section careers-band" id="careers" aria-labelledby="careers-title">
         <div className="wrap reveal">
           <p className="eyebrow light">Careers at Ekaggata</p>
           <h2 id="careers-title">
-            Bring your expertise.
+            Bring Your Expertise.
             <br />
-            Build what comes next.
+            Build What Comes Next.
           </h2>
           <p>
             Interested in capital markets, enterprise engineering or AI? Start a conversation about future opportunities

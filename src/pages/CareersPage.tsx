@@ -1,7 +1,37 @@
 const interests = [
-  { title: "Capital markets", href: "#/industries" },
-  { title: "Enterprise engineering", href: "#/services" },
-  { title: "AI", href: "#/ai" },
+  {
+    index: "01",
+    title: "Capital Markets",
+    text: "Trade lifecycle, platforms and specialist operations across institutional banking.",
+    href: "#/industries",
+  },
+  {
+    index: "02",
+    title: "Enterprise Engineering",
+    text: "Product engineering, platforms and delivery teams for complex enterprise systems.",
+    href: "#/services",
+  },
+  {
+    index: "03",
+    title: "AI & Automation",
+    text: "Generative AI, agentic workflows and intelligent operations with governance in mind.",
+    href: "#/ai",
+  },
+];
+
+const reasons = [
+  {
+    title: "Domain Depth",
+    text: "Work with teams that understand capital markets, banking operations and enterprise platforms.",
+  },
+  {
+    title: "Meaningful Delivery",
+    text: "Contribute to transformation programmes and products that reach production, not just decks.",
+  },
+  {
+    title: "Growth Across Locations",
+    text: "Build your career across Bengaluru and Noida with specialists across consulting, AI and engineering.",
+  },
 ];
 
 export function CareersPage() {
@@ -10,38 +40,86 @@ export function CareersPage() {
       <section className="page-hero" aria-labelledby="careers-page-title">
         <div className="wrap">
           <p className="crumb">Home / Careers</p>
-          <p className="eyebrow light">Careers at Ekaggata</p>
+          <p className="eyebrow light">Life at Ekaggata</p>
           <h1 id="careers-page-title">
-            Bring your expertise.
+            Bring Your Expertise.
             <br />
-            Build what comes next.
+            Build What Comes Next.
           </h1>
           <p>
-            Interested in capital markets, enterprise engineering or AI? Start a conversation about future opportunities
-            with Ekaggata.
+            Join specialists across consulting, AI engineering, investment banking operations and product development —
+            and help enterprises transform with purpose.
           </p>
-          <a className="btn btn-blue" href="#/contact">
-            Explore Career Opportunities →
-          </a>
+          <div className="hero-actions">
+            <a className="btn btn-blue" href="#/contact">
+              Start a Conversation →
+            </a>
+            <a className="btn btn-line" href="#careers-interests">
+              Explore Focus Areas →
+            </a>
+          </div>
           <p className="fine">
             Current vacancies and application details to be confirmed. No open roles are implied.
           </p>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="careers-interests">
+      <section className="section" id="careers-interests" aria-labelledby="careers-interests-title">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">Careers at Ekaggata</p>
-            <h2 id="careers-interests">Interested in capital markets, enterprise engineering or AI?</h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Where You Can Contribute</p>
+            <h2 id="careers-interests-title">Capital Markets. Enterprise Engineering. AI.</h2>
+            <p className="lede">
+              Tell us where your expertise sits. We will connect you with the right conversation about future
+              opportunities.
+            </p>
+          </div>
+          <div className="practice-cap-grid">
+            {interests.map((item) => (
+              <article className="practice-cap-card reveal" key={item.title}>
+                <p className="eyebrow mono">{item.index}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <footer>
+                  <a href={item.href}>Explore →</a>
+                </footer>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band" aria-labelledby="careers-why">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Why Ekaggata</p>
+            <h2 id="careers-why">Great Technology Begins With Great People.</h2>
           </div>
           <div className="approach-grid">
-            {interests.map((item) => (
-              <a className="approach-card reveal" href={item.href} key={item.title}>
+            {reasons.map((item) => (
+              <article className="approach-card reveal" key={item.title}>
                 <h3>{item.title}</h3>
-                <span>Explore →</span>
-              </a>
+                <p>{item.text}</p>
+              </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section cta" aria-labelledby="careers-cta">
+        <div className="wrap reveal">
+          <p className="eyebrow light">Partner With Ekaggata</p>
+          <h2 id="careers-cta">Ready to Build What&apos;s Next?</h2>
+          <p>
+            Share your background and interests. We will follow up when opportunities align with your expertise.
+          </p>
+          <div className="cta-actions">
+            <a className="btn btn-blue" href="mailto:sales@ekaggata.com">
+              Talk to Our Team →
+            </a>
+            <a className="btn btn-line" href="#/contact">
+              Contact Us →
+            </a>
           </div>
         </div>
       </section>

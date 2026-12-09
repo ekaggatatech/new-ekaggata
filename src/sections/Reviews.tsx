@@ -116,9 +116,9 @@ export function Reviews() {
   return (
     <section className="section" id="reviews" aria-labelledby="reviews-title">
       <div className="wrap">
-        <div className="reveal">
-          <p className="eyebrow">Reviews</p>
-          <h2 id="reviews-title">How we are rated</h2>
+        <div className="section-head reveal">
+          <p className="eyebrow mono">Reviews</p>
+          <h2 id="reviews-title">How We Are Rated</h2>
           <p className="lede">
             Reviews published on{" "}
             {platforms.map((review, index) => (

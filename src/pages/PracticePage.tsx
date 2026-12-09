@@ -47,15 +47,26 @@ function PracticePage({
         <div className="wrap">
           <p className="crumb">{crumb}</p>
           <div className="practice-split">
-            <div>
+            <div className="reveal">
               <h1 id="practice-title">{title}</h1>
               <p className="lede">{lede}</p>
-              <a className="btn btn-blue" href="#/contact">
-                Talk to Our Experts →
-              </a>
+              <div className="hero-actions">
+                <a className="btn btn-blue" href="#/contact">
+                  Talk to Our Experts →
+                </a>
+                <a className="btn btn-line" href="#practice-capabilities">
+                  Explore Capabilities →
+                </a>
+              </div>
             </div>
-            <div className="hero-art">
-              <CrystalArt variant={art} label={artLabel} />
+            <div className="practice-panel reveal">
+              <div className="practice-panel-bar">
+                <span className="eyebrow light">Ekaggata Expertise</span>
+                <span className="hero-matrix-pill">DOMAIN · DELIVERY</span>
+              </div>
+              <div className="practice-panel-art">
+                <CrystalArt variant={art} label={artLabel} />
+              </div>
             </div>
           </div>
         </div>
@@ -64,7 +75,12 @@ function PracticePage({
       <nav className="practice-nav" aria-label={navLabel}>
         <div className="wrap">
           {nav.map((item) => (
-            <a key={item.label} href={item.href ?? navHref} aria-current={item.current ? "page" : undefined}>
+            <a
+              key={item.label}
+              className={item.current ? "practice-nav-link active" : "practice-nav-link"}
+              href={item.href ?? navHref}
+              aria-current={item.current ? "page" : undefined}
+            >
               {item.label}
             </a>
           ))}
@@ -74,7 +90,7 @@ function PracticePage({
       <section className="section" aria-labelledby="practice-overview">
         <div className="wrap practice-overview">
           <div className="reveal">
-            <p className="eyebrow">Our perspective</p>
+            <p className="eyebrow mono">Our Perspective</p>
             <h2 id="practice-overview">{overviewTitle}</h2>
           </div>
           <div className="reveal">
@@ -86,17 +102,20 @@ function PracticePage({
 
       <section className="section band" id="practice-capabilities" aria-labelledby="practice-help">
         <div className="wrap">
-          <div className="reveal">
-            <p className="eyebrow">How we help</p>
-            <h2 id="practice-help">Specialist capabilities. Connected delivery.</h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">How We Help</p>
+            <h2 id="practice-help">Specialist Capabilities. Connected Delivery.</h2>
+            <p className="lede">Practical expertise shaped around your operating model, platforms and delivery constraints.</p>
           </div>
-          <div className="cap-grid">
+          <div className="practice-cap-grid">
             {cards.map((card) => (
-              <article className="cap-card reveal" key={card.title}>
-                <small>{card.index} / Expertise</small>
+              <article className="practice-cap-card reveal" key={card.title}>
+                <p className="eyebrow mono">{card.index} / Expertise</p>
                 <h3>{card.title}</h3>
                 <p>{card.text}</p>
-                <a href="#/contact">Discuss your requirements →</a>
+                <footer>
+                  <a href="#/contact">Discuss Your Requirements →</a>
+                </footer>
               </article>
             ))}
           </div>
@@ -108,11 +127,13 @@ function PracticePage({
       {related.length > 0 ? (
         <section className="section band" aria-labelledby="practice-related">
           <div className="wrap reveal">
-            <p className="eyebrow">Working across your value chain</p>
-            <h2 id="practice-related">Complementary expertise, one delivery partner.</h2>
+            <div className="section-head">
+              <p className="eyebrow mono">Working Across Your Value Chain</p>
+              <h2 id="practice-related">Complementary Expertise. One Delivery Partner.</h2>
+            </div>
             <div className="related-row">
               {related.map((item) => (
-                <a key={item.label} href={item.href}>
+                <a className="related-chip" key={item.label} href={item.href}>
                   {item.label} →
                 </a>
               ))}
@@ -125,15 +146,20 @@ function PracticePage({
 
       <section className="section cta" aria-labelledby="practice-cta">
         <div className="wrap reveal">
-          <p className="eyebrow light">Let’s move forward</p>
-          <h2 id="practice-cta">Let’s Build Your Next Solution</h2>
+          <p className="eyebrow light">Partner With Ekaggata</p>
+          <h2 id="practice-cta">Let&apos;s Build What&apos;s Next.</h2>
           <p>
-            Whether you are transforming financial operations, developing enterprise technology or looking for specialist
-            expertise, let’s start a conversation.
+            Whether you are transforming technology, scaling operations or exploring AI-driven innovation, Ekaggata is
+            ready to partner with you.
           </p>
-          <a className="btn btn-blue" href="#/contact">
-            Let’s Talk to Our Experts →
-          </a>
+          <div className="cta-actions">
+            <a className="btn btn-blue" href="mailto:sales@ekaggata.com">
+              Talk to Our Experts →
+            </a>
+            <a className="btn btn-line" href="#/contact">
+              Contact Us →
+            </a>
+          </div>
         </div>
       </section>
     </>
@@ -324,7 +350,7 @@ function FocusBand({ focus }: { focus: NonNullable<IndustryPage["focus"]> }) {
   return (
     <section className="section ops" aria-labelledby="industry-focus">
       <div className="wrap">
-        <div className="reveal">
+        <div className="section-head reveal">
           <p className="eyebrow light">{focus.eyebrow}</p>
           <h2 id="industry-focus">{focus.title}</h2>
           <p className="lede">{focus.lede}</p>
@@ -333,7 +359,7 @@ function FocusBand({ focus }: { focus: NonNullable<IndustryPage["focus"]> }) {
           {focus.items.map((item, index) => (
             <article className="ops-card reveal" key={item.title}>
               <div className="index">
-                <span>0{index + 1}</span>
+                <span className="eyebrow light">0{index + 1}</span>
                 <span aria-hidden="true">→</span>
               </div>
               <h3>{item.title}</h3>
@@ -589,14 +615,14 @@ function PathSteps({ service }: { service: ServicePage }) {
   return (
     <section className="section" aria-labelledby="service-path">
       <div className="wrap">
-        <div className="reveal">
-          <p className="eyebrow">{service.pathEyebrow}</p>
+        <div className="section-head reveal">
+          <p className="eyebrow mono">{service.pathEyebrow}</p>
           <h2 id="service-path">{service.pathTitle}</h2>
         </div>
         <div className="practice-steps">
           {service.steps.map((step) => (
             <article className="practice-step reveal" key={step.title}>
-              <small>{step.index} →</small>
+              <p className="eyebrow mono">{step.index}</p>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </article>
@@ -725,11 +751,11 @@ export function AiPage() {
       <Industries exploreHref="#/contact" />
       <section className="section trust" aria-labelledby="ai-trust">
         <div className="wrap reveal">
-          <p className="eyebrow light">Confidence by design</p>
+          <p className="eyebrow light">Confidence By Design</p>
           <h2 id="ai-trust">
-            Secure foundations.
+            Secure Foundations.
             <br />
-            Human accountability.
+            Human Accountability.
           </h2>
           <p>
             Data governance, access controls, model evaluation and human-in-the-loop review are design considerations —

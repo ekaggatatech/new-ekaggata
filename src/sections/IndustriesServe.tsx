@@ -11,7 +11,9 @@ export function IndustriesServe() {
         <div className="industries-grid">
           {homeIndustries.map((industry) => (
             <a className="industry-tile reveal" href={industry.href} key={industry.title}>
-              <div className="industry-tile-art" aria-hidden="true" />
+              <div className="industry-tile-art">
+                <img src={industry.image} alt={industry.alt} loading="lazy" />
+              </div>
               <div className="industry-tile-body">
                 <h3>{industry.title}</h3>
                 <p>{industry.text}</p>

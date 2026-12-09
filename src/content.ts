@@ -598,14 +598,56 @@ export const techTabs = [
 ];
 
 export const homeIndustries = [
-  { title: "Investment Banking", text: "Front-to-back trade lifecycle, derivatives platforms, and regulatory operations.", href: "#/industries/investment-banking" },
-  { title: "Banking & Financial Services", text: "Core modernisation, client lifecycle onboarding, and 24/7 production resilience.", href: "#/industries/banking" },
-  { title: "Global Capability Centres", text: "Dedicated specialist pods scaling engineering, QA, and platform delivery.", href: "#/industries" },
-  { title: "Enterprise Businesses", text: "Custom AI engineering, cloud migration, and HourMaker workforce SaaS.", href: "#/products" },
+  {
+    title: "Investment Banking",
+    text: "Front-to-back trade lifecycle, derivatives platforms, and regulatory operations.",
+    href: "#/industries/investment-banking",
+    image: "https://images.pexels.com/photos/269077/pexels-photo-269077.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Modern glass financial towers representing investment banking",
+  },
+  {
+    title: "Banking & Financial Services",
+    text: "Core modernisation, client lifecycle onboarding, and 24/7 production resilience.",
+    href: "#/industries/banking",
+    image: "https://images.pexels.com/photos/443383/pexels-photo-443383.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Glass financial district towers representing banking and financial services",
+  },
+  {
+    title: "Global Capability Centres",
+    text: "Dedicated specialist pods scaling engineering, QA, and platform delivery.",
+    href: "#/industries",
+    image: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Collaborative engineering team working together at a global capability centre",
+  },
+  {
+    title: "Enterprise Businesses",
+    text: "Custom AI engineering, cloud migration, and HourMaker workforce SaaS.",
+    href: "#/products",
+    image: "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Enterprise technology professionals in a modern workspace",
+  },
 ];
 
 export const homeCaseStudies = [
-  { domain: "CAPITAL MARKETS", title: "Capital Markets Technology Transformation", text: "Illustrative engagement: modernising post-trade reconciliation and platform workflows for institutional banking." },
-  { domain: "AI ENGINEERING", title: "Intelligent Business Process Automation", text: "Illustrative engagement: deploying governed AI workflows to streamline enterprise exception handling." },
-  { domain: "GLOBAL DELIVERY", title: "Scaling Technology Delivery for Global Enterprises", text: "Illustrative engagement: building cross-functional engineering and QA pods across Bengaluru and Noida." },
+  {
+    domain: "CAPITAL MARKETS",
+    title: "Capital Markets Technology Transformation",
+    text: "Illustrative engagement: modernising post-trade reconciliation and platform workflows for institutional banking.",
+    image: "https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=900",
+    alt: "Financial data analytics on trading monitors",
+  },
+  {
+    domain: "AI ENGINEERING",
+    title: "Intelligent Business Process Automation",
+    text: "Illustrative engagement: deploying governed AI workflows to streamline enterprise exception handling.",
+    image: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=900",
+    alt: "Abstract artificial intelligence and digital network visualization",
+  },
+  {
+    domain: "GLOBAL DELIVERY",
+    title: "Scaling Technology Delivery for Global Enterprises",
+    text: "Illustrative engagement: building cross-functional engineering and QA pods across Bengaluru and Noida.",
+    image: "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=900",
+    alt: "Cross-functional technology delivery team collaborating",
+  },
 ];

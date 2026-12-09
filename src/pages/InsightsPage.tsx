@@ -26,25 +26,29 @@ export function InsightsPage() {
       <section className="page-hero" aria-labelledby="insights-page-title">
         <div className="wrap">
           <p className="crumb">Home / Insights</p>
+          <p className="eyebrow light">Our Impact</p>
           <h1 id="insights-page-title">
             Perspectives on Markets,
             <br />
-            Technology & AI
+            Technology &amp; AI
           </h1>
-          <p>Ideas and insights at the intersection of financial services, intelligent operations and digital engineering.</p>
+          <p>
+            Ideas and insights at the intersection of financial services, intelligent operations and digital
+            engineering.
+          </p>
         </div>
       </section>
 
       <section className="section" aria-labelledby="featured-title">
         <div className="wrap intro-grid">
-          <div className="intro-photo reveal">
+          <div className="intro-frame reveal">
             <CrystalArt variant={featuredInsight.variant} label="Glass towers seen from below" />
           </div>
           <div className="intro-copy reveal">
-            <p className="eyebrow">{featuredInsight.kicker}</p>
+            <p className="eyebrow mono">{featuredInsight.kicker}</p>
             <h2 id="featured-title">{featuredInsight.title}</h2>
             <p>{featuredInsight.text}</p>
-            <a className="text-link" href="#library">
+            <a className="btn btn-primary" href="#library">
               Read More →
             </a>
             <p className="fine">{featuredInsight.note}</p>
@@ -54,9 +58,11 @@ export function InsightsPage() {
 
       <section className="section band" id="library" aria-labelledby="library-title">
         <div className="wrap">
-          <h2 id="library-title" className="reveal">
-            Explore our thinking
-          </h2>
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Insight Library</p>
+            <h2 id="library-title">Explore Our Thinking</h2>
+            <p className="lede">Filter by format or search by topic. Publication content remains illustrative until approved.</p>
+          </div>
           <div className="filters reveal" role="tablist" aria-label="Insight types">
             {insightFilters.map((item) => (
               <button
@@ -88,7 +94,7 @@ export function InsightsPage() {
                 <article className="insight-card reveal" key={item.title}>
                   <CrystalArt variant={item.variant} />
                   <div className="pad">
-                    <p className="eyebrow">{item.kicker}</p>
+                    <p className="eyebrow mono">{item.kicker}</p>
                     <h3>{item.title}</h3>
                     <p className="text-link">Read More →</p>
                     <p className="fine">Content placeholder · not yet published</p>
