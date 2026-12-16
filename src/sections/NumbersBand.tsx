@@ -8,8 +8,8 @@ export function NumbersBand() {
             <span>Technology &amp; Business Professionals</span>
           </div>
           <div className="number-stat reveal">
-            <strong>2</strong>
-            <span>Delivery Locations – Bengaluru &amp; Noida</span>
+            <strong>3</strong>
+            <span>Delivery Locations – Bengaluru, Noida &amp; Brisbane</span>
           </div>
           <div className="number-stat reveal">
             <strong>4</strong>

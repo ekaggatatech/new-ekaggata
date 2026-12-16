@@ -12,7 +12,7 @@ export function CultureBand() {
             </p>
             <div className="culture-stat">
               <strong>100+</strong>
-              <span>Technology &amp; business professionals growing across Bengaluru &amp; Noida.</span>
+              <span>Technology &amp; business professionals growing across Bengaluru, Noida &amp; Brisbane.</span>
             </div>
             <a className="btn btn-primary" href="#/careers">
               Build Your Career With Us →
@@ -21,21 +21,21 @@ export function CultureBand() {
           <div className="culture-collage reveal">
             <div className="culture-tile wide">
               <img
-                src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=900"
+                src="/images/home/life-at-ekaggata-1.png"
                 alt="Team collaboration at Ekaggata"
                 loading="lazy"
               />
             </div>
             <div className="culture-tile tall">
               <img
-                src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800"
+                src="/images/home/life-at-ekaggata-2.png"
                 alt="Engineers working on enterprise technology"
                 loading="lazy"
               />
             </div>
             <div className="culture-tile full">
               <img
-                src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                src="/images/home/life-at-ekaggata-3.png"
                 alt="Modern workplace and team discussion"
                 loading="lazy"
               />

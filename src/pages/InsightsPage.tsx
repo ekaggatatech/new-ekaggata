@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { CrystalArt } from "../components/Visuals";
 import { featuredInsight, insightFilters, insightLibrary } from "../content";
 import { ContactBand } from "../sections/ContactBand";
 
@@ -24,6 +23,12 @@ export function InsightsPage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="insights-page-title">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/images/hero/insights.png"
+            alt=""
+          />
+        </div>
         <div className="wrap">
           <p className="crumb">Home / Insights</p>
           <p className="eyebrow light">Our Impact</p>
@@ -42,7 +47,7 @@ export function InsightsPage() {
       <section className="section" aria-labelledby="featured-title">
         <div className="wrap intro-grid">
           <div className="intro-frame reveal">
-            <CrystalArt variant={featuredInsight.variant} label="Glass towers seen from below" />
+            <img src={featuredInsight.image} alt={featuredInsight.alt} loading="lazy" />
           </div>
           <div className="intro-copy reveal">
             <p className="eyebrow mono">{featuredInsight.kicker}</p>
@@ -92,7 +97,9 @@ export function InsightsPage() {
             <div className="insight-grid">
               {visible.map((item) => (
                 <article className="insight-card reveal" key={item.title}>
-                  <CrystalArt variant={item.variant} />
+                  <div className="insight-card-art">
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                  </div>
                   <div className="pad">
                     <p className="eyebrow mono">{item.kicker}</p>
                     <h3>{item.title}</h3>

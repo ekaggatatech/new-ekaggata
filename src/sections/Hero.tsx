@@ -3,7 +3,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true">
         <img
-          src="https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg?auto=compress&cs=tinysrgb&w=1600"
+          src="/images/home/hero.png"
           alt=""
         />
       </div>
@@ -69,7 +69,7 @@ export function Hero() {
               </div>
               <div>
                 <span>DELIVERY</span>
-                <strong className="accent">BLR · NOIDA</strong>
+                <strong className="accent">BLR · NOIDA · BNE</strong>
               </div>
               <div>
                 <span>PRODUCT</span>

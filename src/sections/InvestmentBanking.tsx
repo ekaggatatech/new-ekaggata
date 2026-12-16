@@ -41,7 +41,7 @@ export function InvestmentBanking() {
           </div>
           <div className="ib-photo">
             <img
-              src="https://images.pexels.com/photos/302769/pexels-photo-302769.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              src="/images/home/financial-services-expertise.png"
               alt="Financial district glass skyscrapers representing capital markets expertise"
               loading="lazy"
             />

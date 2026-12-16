@@ -32,6 +32,12 @@ export function ContactPage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="contact-page-title">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/images/hero/about-us.png"
+            alt=""
+          />
+        </div>
         <div className="wrap">
           <p className="crumb">Home / Contact</p>
           <p className="eyebrow light">Partner With Ekaggata</p>

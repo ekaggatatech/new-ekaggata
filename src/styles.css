@@ -108,10 +108,10 @@ h1, h2, h3, .font-display {
 }
 .logo { display: inline-flex; align-items: center; justify-self: start; }
 .logo img { display: block; height: 46px; width: auto; }
-.nav { display: flex; align-items: center; justify-self: center; gap: 4px; }
+.nav { display: flex; align-items: stretch; justify-self: center; align-self: stretch; gap: 4px; }
 .header-inner > .btn-gold,
 .header-inner > .btn-primary { justify-self: end; }
-.nav-item { position: relative; }
+.nav-item { position: relative; display: flex; align-items: center; }
 .nav-link, .menu-toggle {
   display: inline-flex;
   align-items: center;
@@ -167,6 +167,14 @@ h1, h2, h3, .font-display {
   translate: -50% 8px;
   pointer-events: none;
   transition: opacity 0.18s ease, translate 0.18s ease, visibility 0.18s;
+}
+.mega::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
 }
 .nav-mega.open .mega {
   opacity: 1;
@@ -651,7 +659,9 @@ a.review:hover, a.quote:hover { border-color: var(--blue); box-shadow: 0 10px 24
   border-radius: 12px;
   box-shadow: none;
 }
-.insight-card .art { height: 180px; }
+.insight-card .art,
+.insight-card-art { height: 190px; overflow: hidden; background: var(--deep-navy); }
+.insight-card-art img { width: 100%; height: 100%; object-fit: cover; }
 .insight-card .pad { padding: 16px 18px 0; }
 .insight-card h3 { font-size: 20px; line-height: 28px; }
 
@@ -870,6 +880,7 @@ html.motion .panel.reveal.revealed { animation-duration: 0.36s; }
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0.07;
   pointer-events: none;
   background-image:
@@ -877,7 +888,7 @@ html.motion .panel.reveal.revealed { animation-duration: 0.36s; }
     linear-gradient(to bottom, var(--primary-blue) 1px, transparent 1px);
   background-size: 64px 64px;
 }
-.page-hero > .wrap { position: relative; }
+.page-hero > .wrap { position: relative; z-index: 2; }
 .page-hero h1 {
   color: #fff;
   max-width: 860px;
@@ -959,10 +970,11 @@ html.motion .panel.reveal.revealed { animation-duration: 0.36s; }
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  min-height: 280px;
-  background: #d7e4f2;
+  height: 360px;
+  background: var(--deep-navy);
 }
-.intro-frame .art { width: 100%; height: 340px; }
+.intro-frame .art,
+.intro-frame img { width: 100%; height: 100%; object-fit: cover; }
 .contact-offices {
   display: grid;
   gap: 18px;
@@ -1054,6 +1066,7 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0.07;
   pointer-events: none;
   background-image:
@@ -1061,7 +1074,7 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
     linear-gradient(to bottom, var(--primary-blue) 1px, transparent 1px);
   background-size: 64px 64px;
 }
-.practice-hero > .wrap { position: relative; }
+.practice-hero > .wrap { position: relative; z-index: 2; }
 .practice-hero h1 {
   color: #fff;
   margin: 18px 0 16px;
@@ -1096,8 +1109,9 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
   margin-bottom: 14px;
   border-bottom: 1px solid var(--border-dark);
 }
-.practice-panel-art { border-radius: 8px; overflow: hidden; min-height: 280px; background: #071525; }
-.practice-panel-art .art { width: 100%; height: 320px; }
+.practice-panel-art { border-radius: 8px; overflow: hidden; height: 320px; background: #071525; }
+.practice-panel-art .art,
+.practice-panel-art img { width: 100%; height: 100%; object-fit: cover; }
 .practice-nav { background: #fff; border-bottom: 1px solid var(--line); }
 .practice-nav .wrap { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0; }
 .practice-nav-link {
@@ -1226,6 +1240,7 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0.07;
   pointer-events: none;
   background-image:
@@ -1233,7 +1248,7 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
     linear-gradient(to bottom, var(--primary-blue) 1px, transparent 1px);
   background-size: 64px 64px;
 }
-.catalog-hero > .wrap { position: relative; }
+.catalog-hero > .wrap { position: relative; z-index: 2; }
 .catalog-hero h1 {
   color: #fff;
   max-width: 860px;

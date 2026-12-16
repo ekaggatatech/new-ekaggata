@@ -30,7 +30,7 @@ const reasons = [
   },
   {
     title: "Growth Across Locations",
-    text: "Build your career across Bengaluru and Noida with specialists across consulting, AI and engineering.",
+    text: "Build your career across Bengaluru, Noida and Brisbane with specialists across consulting, AI and engineering.",
   },
 ];
 
@@ -38,6 +38,12 @@ export function CareersPage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="careers-page-title">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/images/hero/careers.png"
+            alt=""
+          />
+        </div>
         <div className="wrap">
           <p className="crumb">Home / Careers</p>
           <p className="eyebrow light">Life at Ekaggata</p>

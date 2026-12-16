@@ -12,29 +12,50 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const suppress = useRef<string | null>(null);
+  const hideTimer = useRef<number | null>(null);
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const triggerRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
+  const clearHideTimer = () => {
+    if (hideTimer.current !== null) {
+      window.clearTimeout(hideTimer.current);
+      hideTimer.current = null;
+    }
+  };
+
   const showMenu = (id: string) => {
+    clearHideTimer();
     if (suppress.current === id) return;
     setOpenMenu(id);
   };
 
-  const hideMenu = (id: string) => {
+  const hideMenu = (id: string, immediate = false) => {
+    clearHideTimer();
     if (suppress.current === id) suppress.current = null;
-    setOpenMenu((current) => (current === id ? null : current));
+    if (immediate) {
+      setOpenMenu((current) => (current === id ? null : current));
+      return;
+    }
+    hideTimer.current = window.setTimeout(() => {
+      setOpenMenu((current) => (current === id ? null : current));
+      hideTimer.current = null;
+    }, 150);
   };
 
   const closeMenu = (id: string) => {
+    clearHideTimer();
     suppress.current = id;
     setOpenMenu(null);
     triggerRefs.current[id]?.focus();
   };
 
   const follow = () => {
+    clearHideTimer();
     setOpen(false);
     setOpenMenu(null);
   };
+
+  useEffect(() => () => clearHideTimer(), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -78,7 +99,7 @@ export function Header() {
               onFocus={() => showMenu(menu.id)}
               onBlur={(event) => {
                 if (suppress.current === menu.id) return;
-                if (!itemRefs.current[menu.id]?.contains(event.relatedTarget as Node | null)) hideMenu(menu.id);
+                if (!itemRefs.current[menu.id]?.contains(event.relatedTarget as Node | null)) hideMenu(menu.id, true);
               }}
             >
               <a

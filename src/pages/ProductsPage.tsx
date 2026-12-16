@@ -142,6 +142,12 @@ function Catalog() {
   return (
     <>
       <section className="catalog-hero" aria-labelledby="products-title">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/images/hero/enterprise-products.png"
+            alt=""
+          />
+        </div>
         <div className="wrap">
           <p className="crumb">Home / Products</p>
           <p className="eyebrow light">Built by Ekaggata</p>

@@ -1,4 +1,3 @@
-import { CrystalArt } from "../components/Visuals";
 import { aboutIndustries } from "../content";
 import { Certifications } from "../sections/Certifications";
 import { Ecosystem } from "../sections/Ecosystem";
@@ -26,6 +25,12 @@ export function AboutPage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="about-page-title">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/images/hero/about-us.png"
+            alt=""
+          />
+        </div>
         <div className="wrap">
           <p className="crumb">Home / About Us</p>
           <p className="eyebrow light">About Ekaggata</p>
@@ -52,7 +57,11 @@ export function AboutPage() {
       <section className="section" aria-labelledby="about-delivery-title">
         <div className="wrap intro-grid">
           <div className="intro-frame reveal">
-            <CrystalArt variant="city" label="Glass towers seen from below" />
+            <img
+              src="/images/home/why-ekaggata.png"
+              alt="Ekaggata consulting and engineering specialists collaborating"
+              loading="lazy"
+            />
           </div>
           <div className="intro-copy reveal">
             <p className="eyebrow mono">Built Around Your Business</p>

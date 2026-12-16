@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { CrystalArt } from "../components/Visuals";
 import { Industries } from "../sections/Industries";
 import { Reviews } from "../sections/Reviews";
 import { Services } from "../sections/Services";
@@ -14,8 +13,8 @@ type PracticeProps = {
   crumb: string;
   title: ReactNode;
   lede: string;
-  art: "city" | "burst" | "lattice";
-  artLabel: string;
+  image: string;
+  imageAlt: string;
   navLabel: string;
   navHref: string;
   nav: NavItem[];
@@ -30,8 +29,8 @@ function PracticePage({
   crumb,
   title,
   lede,
-  art,
-  artLabel,
+  image,
+  imageAlt,
   navLabel,
   navHref,
   nav,
@@ -44,6 +43,9 @@ function PracticePage({
   return (
     <>
       <section className="practice-hero" aria-labelledby="practice-title">
+        <div className="hero-bg" aria-hidden="true">
+          <img src={image} alt="" />
+        </div>
         <div className="wrap">
           <p className="crumb">{crumb}</p>
           <div className="practice-split">
@@ -65,7 +67,7 @@ function PracticePage({
                 <span className="hero-matrix-pill">DOMAIN · DELIVERY</span>
               </div>
               <div className="practice-panel-art">
-                <CrystalArt variant={art} label={artLabel} />
+                <img src={image} alt={imageAlt} />
               </div>
             </div>
           </div>
@@ -174,8 +176,8 @@ type IndustryPage = {
   crumb: string;
   title: string;
   lede: string;
-  art: "city" | "burst" | "lattice";
-  artLabel: string;
+  image: string;
+  imageAlt: string;
   overviewTitle: string;
   overview: string;
   cards: Card[];
@@ -191,8 +193,8 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Capital Markets",
     title: "Built for the complexity\nof capital markets.",
     lede: "Specialist expertise across trading, platforms and the full trade lifecycle. We connect your business priorities with the technology and operating models that support them.",
-    art: "city",
-    artLabel: "Glass towers seen from below",
+    image: "/images/hero/capital-markets.png",
+    imageAlt: "Capital markets financial data monitors",
     overviewTitle: "Domain depth.\nFrom trade to technology.",
     overview:
       "Capital markets demand connected knowledge of products, platforms and processes. Our approach brings business analysis, functional expertise and engineering into one delivery conversation.",
@@ -214,8 +216,8 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Investment Banking Operations",
     title: "One connected view\nof investment banking.",
     lede: "Front Office, Middle Office and Back Office expertise for connected operational transformation. We bridge business functions, technology and operations across the investment banking value chain.",
-    art: "burst",
-    artLabel: "Crystal financial skyline",
+    image: "/images/hero/investment-banking-operations.png",
+    imageAlt: "Financial district skyscrapers",
     overviewTitle: "Front to back.\nOne operating picture.",
     overview:
       "Investment banking operations depend on the handoff between the desk, risk and the books. We bring those functions, and the platforms between them, into one delivery conversation.",
@@ -237,8 +239,8 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Banking & Financial Services",
     title: "Banking operations,\nconnected to the core.",
     lede: "Core banking, payments and customer operations, with the controls a regulated institution expects. We work from the customer journey back to platforms such as Temenos T24.",
-    art: "city",
-    artLabel: "Glass towers seen from below",
+    image: "/images/hero/banking-financial-services.png",
+    imageAlt: "Glass financial district towers",
     overviewTitle: "From the customer\nto the core.",
     overview:
       "Banking change fails when the channel, the process and the core are treated as separate projects. We connect servicing, payments and reporting so the operating model stays intact.",
@@ -270,8 +272,8 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Asset & Wealth Management",
     title: "From the portfolio decision\nto client reporting.",
     lede: "Investment operations, fund administration and client reporting, connected across the asset and wealth management lifecycle. Platform experience includes Multifonds and SimCorp Dimension.",
-    art: "lattice",
-    artLabel: "Crystal lattice over a financial skyline",
+    image: "/images/hero/capital-markets-consulting.png",
+    imageAlt: "Portfolio performance analytics and financial charts",
     overviewTitle: "The investment book,\nend to end.",
     overview:
       "Asset and wealth operations break when portfolio, administration and client reporting drift apart. We keep the investment process, the fund and the client record in one delivery conversation.",
@@ -303,8 +305,8 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Fintech & Financial Technology",
     title: "Financial products,\nengineered for the market.",
     lede: "Product engineering for fintech and financial technology firms — platforms, integrations and the operating model around them.",
-    art: "burst",
-    artLabel: "Crystal financial skyline",
+    image: "/images/hero/enterprise-products.png",
+    imageAlt: "Fintech software engineering workstation",
     overviewTitle: "A product the market\ncan actually run.",
     overview:
       "Fintech delivery needs domain context as well as engineering. We connect product design, integration and the controls a financial platform is expected to carry.",
@@ -385,8 +387,8 @@ export function IndustriesPage() {
       crumb={current.crumb}
       title={lines(current.title)}
       lede={current.lede}
-      art={current.art}
-      artLabel={current.artLabel}
+      image={current.image}
+      imageAlt={current.imageAlt}
       navLabel="Explore this industry"
       navHref={`#/industries/${current.slug}`}
       nav={industryPages.map((item) => ({
@@ -412,8 +414,8 @@ type ServicePage = {
   crumb: string;
   title: string;
   lede: string;
-  art: "city" | "burst" | "lattice";
-  artLabel: string;
+  image: string;
+  imageAlt: string;
   overviewTitle: string;
   overview: string;
   cards: Card[];
@@ -430,8 +432,8 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Capital Markets Consulting",
     title: "Domain insight.\nDelivery confidence.",
     lede: "Capital markets consulting that connects business requirements, platform realities and operational change — from discovery through implementation.",
-    art: "burst",
-    artLabel: "Crystal financial skyline",
+    image: "/images/hero/capital-markets-consulting.png",
+    imageAlt: "Capital markets trading analytics monitors",
     overviewTitle: "The bridge between\nbusiness and technology.",
     overview:
       "Move from complex requirements to a clear delivery path. We bring functional analysis and technology understanding together, so the intended outcome has an operating model.",
@@ -460,8 +462,8 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Investment Banking Operations",
     title: "Front to back.\nOperational delivery.",
     lede: "Front Office, Middle Office and Back Office expertise for connected operational transformation across the investment banking value chain.",
-    art: "city",
-    artLabel: "Glass towers seen from below",
+    image: "/images/hero/investment-banking-operations.png",
+    imageAlt: "Investment banking financial towers",
     overviewTitle: "The handoff\nfrom desk to books.",
     overview:
       "Investment banking operations fail in the gaps between functions. We connect trading support, risk and post-trade processing so the operating model stays intact.",
@@ -490,8 +492,8 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Digital Engineering & Product Development",
     title: "Turning ideas into\nscalable products.",
     lede: "Product thinking and engineering discipline, from initial discovery to long-term evolution. Custom software, SaaS platforms, application modernisation and system integration.",
-    art: "lattice",
-    artLabel: "Crystal lattice over a financial skyline",
+    image: "/images/home/capability-engineering.png",
+    imageAlt: "Software engineering dual-monitor workstation",
     overviewTitle: "Engineering with\na product in mind.",
     overview:
       "A financial product has to survive contact with real operations. We bring discovery, design and engineering into one path, from the first release through long-term change.",
@@ -520,8 +522,8 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Enterprise Platforms & Integration",
     title: "Platforms that\nwork together.",
     lede: "Integration across capital-markets platforms, core banking and enterprise systems, so data and processes move with the business.",
-    art: "burst",
-    artLabel: "Crystal financial skyline",
+    image: "/images/hero/managed-services.png",
+    imageAlt: "Enterprise systems architecture and engineering",
     overviewTitle: "The landscape\nbehind the process.",
     overview:
       "Kondor+, Summit, Murex, Calypso, Temenos T24, Multifonds, SimCorp Dimension and enterprise systems such as SAP, Oracle and Salesforce only help when they share a clear operating picture.",
@@ -550,8 +552,8 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Technology & Business Consulting",
     title: "Business intent.\nTechnology that fits.",
     lede: "Business and functional consulting, technology strategy and transformation, so the intended outcome has an architecture and a delivery path.",
-    art: "city",
-    artLabel: "Glass towers seen from below",
+    image: "/images/home/capability-consulting.png",
+    imageAlt: "Technology and business consulting leadership meeting",
     overviewTitle: "Advice that can\nbe delivered.",
     overview:
       "Consulting is useful when it survives implementation. We connect business and functional analysis, solution architecture and programme delivery.",
@@ -580,8 +582,8 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Staff Augmentation",
     title: "Specialist people.\nInside your team.",
     lede: "Specialist BFSI talent, enterprise technology professionals and dedicated delivery teams, shaped around the work rather than a generic bench.",
-    art: "lattice",
-    artLabel: "Consulting team aligned around a delivery plan",
+    image: "/images/hero/global-capability-centres.png",
+    imageAlt: "Dedicated enterprise engineering specialists collaborating",
     overviewTitle: "The right expertise,\nin your delivery.",
     overview:
       "Some work needs people inside the existing team. We provide domain specialists and technology professionals through dedicated teams, project delivery, contract staffing and offshore teams.",
@@ -642,8 +644,8 @@ export function ServicesPage() {
       crumb={current.crumb}
       title={lines(current.title)}
       lede={current.lede}
-      art={current.art}
-      artLabel={current.artLabel}
+      image={current.image}
+      imageAlt={current.imageAlt}
       navLabel="Explore this service"
       navHref={`#/services/${current.slug}`}
       nav={servicePages.map((item) => ({
@@ -667,6 +669,8 @@ type AiPractice = {
   crumb: string;
   title: string;
   lede: string;
+  image: string;
+  imageAlt: string;
 };
 
 const aiPractices: AiPractice[] = [
@@ -676,6 +680,8 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation",
     title: "Intelligence that works\nwithin your business.",
     lede: "Bring AI into real enterprise workflows, with financial services context, trusted data foundations and a practical path from possibility to adoption.",
+    image: "/images/hero/ai-automation.png",
+    imageAlt: "Artificial intelligence and enterprise digital network",
   },
   {
     slug: "generative",
@@ -683,6 +689,8 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / Generative AI & Agentic AI",
     title: "Knowledge-led assistants.\nCoordinated workflows.",
     lede: "Generative AI and agentic AI for enterprise work: knowledge-led assistants and coordinated AI workflows, with financial services context and a practical path to adoption.",
+    image: "/images/home/ai-architecture-1.png",
+    imageAlt: "Generative and agentic AI engineering",
   },
   {
     slug: "process-automation",
@@ -690,6 +698,8 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / Intelligent Process Automation",
     title: "People, rules and\nintelligent execution.",
     lede: "Intelligent process automation that connects people, rules and task execution inside the workflows your operations already run.",
+    image: "/images/home/capability-operations.png",
+    imageAlt: "Operations team streamlining automated enterprise workflows",
   },
   {
     slug: "product-engineering",
@@ -697,6 +707,8 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / AI Product Engineering",
     title: "AI-enabled products\nfor enterprise adoption.",
     lede: "Build AI-enabled products for enterprise adoption, from the workflow and the data through integration, testing and human oversight.",
+    image: "/images/home/ai-architecture-2.png",
+    imageAlt: "AI product engineering workstation",
   },
   {
     slug: "data",
@@ -704,6 +716,8 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / Data Engineering & Analytics",
     title: "Trusted data.\nActionable insight.",
     lede: "Trusted data foundations and actionable insight, so intelligent automation has something reliable to work from.",
+    image: "/images/home/case-study-ai-automation.png",
+    imageAlt: "Enterprise data analytics and reporting",
   },
 ];
 
@@ -727,8 +741,8 @@ export function AiPage() {
       crumb={current.crumb}
       title={lines(current.title)}
       lede={current.lede}
-      art="burst"
-      artLabel="Crystal financial skyline"
+      image={current.image}
+      imageAlt={current.imageAlt}
       navLabel="Explore AI and automation"
       navHref={`#/ai/${current.slug}`}
       nav={aiPractices.map((item) => ({

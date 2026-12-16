@@ -10,8 +10,8 @@ export function WhyEkaggata() {
           <article className="bento bento-dark reveal">
             <span className="eyebrow light">Domain Fluency</span>
             <div>
-              <h3>Deep Financial Domain Expertise</h3>
-              <p>
+              <h3 style={{ color: "white" }}>Deep Financial Domain Expertise</h3>
+              <p style={{ color: "white" }}>
                 Our teams speak trade capture, settlement, and regulatory reporting natively—eliminating the translation
                 gap between business desks and engineering.
               </p>
