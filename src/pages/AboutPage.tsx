@@ -59,7 +59,7 @@ export function AboutPage() {
           <div className="intro-frame reveal">
             <img
               src="/images/home/why-ekaggata.png"
-              alt="Ekaggata consulting and engineering specialists collaborating"
+              alt="Enterprise specialists collaborating in a modern workplace"
               loading="lazy"
             />
           </div>

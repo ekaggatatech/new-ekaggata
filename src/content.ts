@@ -313,7 +313,7 @@ export const featuredInsight = {
   note: "Concept only · full article pending approval",
   variant: "city" as const,
   image: "/images/home/case-study-capital-markets.png",
-  alt: "Capital markets trading analytics monitors",
+  alt: "Capital markets growth illustration with city skyline and rising charts",
 };
 
 export const insightFilters = ["All insights", "Articles", "Case Studies", "Industry Perspectives", "Whitepapers"] as const;
@@ -325,7 +325,7 @@ export const insightLibrary = [
     title: "Where enterprise AI meets financial operations",
     variant: "lattice" as const,
     image: "/images/home/case-study-ai-automation.png",
-    alt: "Enterprise artificial intelligence network visualization",
+    alt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
   {
     filter: "Industry Perspectives",
@@ -333,7 +333,7 @@ export const insightLibrary = [
     title: "The changing role of front-to-back operations",
     variant: "city" as const,
     image: "/images/home/financial-services-expertise.png",
-    alt: "Financial district skyscrapers",
+    alt: "Financial services expertise across capital markets, risk, settlement and reporting",
   },
   {
     filter: "Case Studies",
@@ -341,7 +341,7 @@ export const insightLibrary = [
     title: "Investment Banking Platform Implementation",
     variant: "burst" as const,
     image: "/images/home/investment-banking.png",
-    alt: "Glass financial towers",
+    alt: "Investment banking specialists reviewing financial reports",
   },
   {
     filter: "Whitepapers",
@@ -349,7 +349,7 @@ export const insightLibrary = [
     title: "A framework for connected capital markets technology",
     variant: "lattice" as const,
     image: "/images/home/case-study-capital-markets.png",
-    alt: "Financial analytics charts and reporting",
+    alt: "Capital markets growth illustration with city skyline and rising charts",
   },
   {
     filter: "Articles",
@@ -357,17 +357,117 @@ export const insightLibrary = [
     title: "Engineering for the next chapter of financial services",
     variant: "burst" as const,
     image: "/images/home/capability-engineering.png",
-    alt: "Software engineer coding at a dual-monitor workstation",
+    alt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
   {
     filter: "Case Studies",
-    kicker: "Case study / Date TBC",
-    title: "Enterprise Application Development",
+    kicker: "Case study / Defense manufacturing",
+    title: "Intelligent Mast Design & BOM Configurator",
     variant: "city" as const,
-    image: "/images/home/enterprise-businesses.png",
-    alt: "Enterprise engineering team collaborating",
+    image: "/images/home/case-study-ai-automation.png",
+    alt: "AI engineering illustration with documents flowing through an intelligent processor",
+    href: "#/insights/mast-bom",
+    date: "17 Dec 2026",
   },
 ];
+
+export const mastBomCaseStudy = {
+  slug: "mast-bom",
+  kicker: "Case study / Defense manufacturing",
+  title: "Intelligent Mast Design & BOM Configurator",
+  lede: "Transforming manual engineering calculations and BOM preparation into a structured, automated and scalable workflow for a large defense firm.",
+  client: "A large defense firm",
+  image: "/images/home/case-study-ai-automation.png",
+  alt: "AI engineering illustration with documents flowing through an intelligent processor",
+  overview: [
+    "A large defense firm that manufactures masts relied on manual engineering calculations, historical Excel records and repetitive component-level calculations to prepare mast designs, Bills of Materials and cost estimates.",
+    "The process involved multiple engineering parameters, product-specific rules, component dependencies and pricing calculations. BOM preparation was time-consuming and depended on manual intervention.",
+    "Ekaggata developed a Python-based Mast Design & BOM Configurator that automates engineering calculations, component generation and costing through a centralised, rule-driven application.",
+  ],
+  challenges: [
+    {
+      title: "Manual engineering calculations",
+      text: "Mast dimensions, section lengths, tube progression and other engineering parameters required repetitive manual calculations.",
+    },
+    {
+      title: "Complex engineering rules",
+      text: "Different mast configurations required specific formulas, allowances and component-generation rules.",
+    },
+    {
+      title: "Time-consuming BOM preparation",
+      text: "Component quantities and specifications had to be calculated and verified manually.",
+    },
+    {
+      title: "Fragmented historical data",
+      text: "Existing BOMs and engineering records needed to be mapped and referenced for design validation.",
+    },
+    {
+      title: "Manual cost estimation",
+      text: "Component, material, accessory and manufacturing costs required individual calculations and rate references.",
+    },
+    {
+      title: "Limited scalability",
+      text: "Developing BOMs for different mast configurations required considerable engineering effort.",
+    },
+  ],
+  capabilities: [
+    {
+      title: "Customer input and configuration",
+      text: "Capture erected height, head load, rod height, wind parameters, mast type, mounting type, material, section count, top OD and other design inputs.",
+    },
+    {
+      title: "Engineering calculation engine",
+      text: "Automate section-length calculations, effective-length calculations, tube progression, joint allowances and other engineering parameters using configurable rules.",
+    },
+    {
+      title: "Historical data mapping",
+      text: "Use historical mast design and BOM records to support reference-based mapping and validation.",
+    },
+    {
+      title: "Automated BOM generation",
+      text: "Generate component-wise BOMs with calculated quantities based on mast configuration, mounting type, guyed or unguyed selection and other engineering conditions.",
+    },
+    {
+      title: "Material and costing engine",
+      text: "Calculate tube material costs from material specifications, weights, lengths and applicable rates, alongside component and manufacturing costs.",
+    },
+    {
+      title: "Technical specification and quotation",
+      text: "Generate structured technical outputs and quotation-ready information from the configured design.",
+    },
+  ],
+  stack: [
+    { layer: "Programming language", technology: "Python" },
+    { layer: "Application interface", technology: "Streamlit" },
+    { layer: "Data processing", technology: "Pandas, NumPy" },
+    { layer: "Excel processing", technology: "OpenPyXL" },
+    { layer: "Reporting", technology: "ReportLab" },
+    { layer: "Data management", technology: "Structured master data and configurator database" },
+    { layer: "ERP integration", technology: "Microsoft SQL Server 2005, planned read-only integration" },
+  ],
+  impact: [
+    "Reduced dependency on repetitive manual engineering calculations.",
+    "Standardised BOM generation through configurable engineering rules.",
+    "Improved consistency in component quantities and specifications.",
+    "Centralised engineering logic and master data management.",
+    "More structured and repeatable costing workflows.",
+    "A scalable foundation for additional product-specific configurators.",
+  ],
+  roadmap: [
+    {
+      title: "Current focus",
+      text: "Pneumatic Mast Design & BOM Configurator.",
+    },
+    {
+      title: "Next phase",
+      text: "Winch Mast BOM Configurator, ERP-based part-number mapping and component pricing integration.",
+    },
+    {
+      title: "Long-term vision",
+      text: "A unified engineering automation ecosystem supporting multiple product configurations, standardised BOM generation and ERP-connected costing.",
+    },
+  ],
+};
 
 export const enquiryTypes = [
   {
@@ -548,13 +648,15 @@ export const techTabs = [
   {
     id: "platforms",
     label: "Enterprise Platforms",
-    cols: "cols-5",
+    cols: "cols-4",
     items: [
       { eyebrow: "TREASURY & TRADING", title: "Murex", text: "MX.3 integration, workflow configuration & upgrades." },
       { eyebrow: "CAPITAL MARKETS", title: "Finastra Summit", text: "Derivatives, fixed income & treasury consulting." },
       { eyebrow: "TREASURY OPS", title: "Kondor", text: "Front-to-back treasury & FX trading support." },
       { eyebrow: "CLM & KYC", title: "Fenergo", text: "Client lifecycle management & regulatory onboarding." },
       { eyebrow: "SETTLEMENT", title: "Gloss", text: "Multi-market securities clearing & settlement." },
+      { eyebrow: "CAPITAL MARKETS", title: "Calypso", text: "Front-to-back trading, risk and processing support." },
+      { eyebrow: "CORE BANKING", title: "Temenos T24", text: "Core banking, payments and customer operations." },
     ],
   },
   {
@@ -620,28 +722,28 @@ export const homeIndustries = [
     text: "Front-to-back trade lifecycle, derivatives platforms, and regulatory operations.",
     href: "#/industries/investment-banking",
     image: "/images/home/investment-banking.png",
-    alt: "Modern glass financial towers representing investment banking",
+    alt: "Investment banking specialists reviewing financial reports",
   },
   {
     title: "Banking & Financial Services",
     text: "Core modernisation, client lifecycle onboarding, and 24/7 production resilience.",
     href: "#/industries/banking",
     image: "/images/home/banking-financial-services.png",
-    alt: "Glass financial district towers representing banking and financial services",
+    alt: "Banking and financial services professional with city skyline and market chart",
   },
   {
     title: "Global Capability Centres",
     text: "Dedicated specialist pods scaling engineering, QA, and platform delivery.",
     href: "#/industries",
     image: "/images/home/global-capability-centres.png",
-    alt: "Collaborative engineering team working together at a global capability centre",
+    alt: "Global capability centre team collaborating in person and on a video wall",
   },
   {
     title: "Enterprise Businesses",
     text: "Custom AI engineering, cloud migration, and HourMaker workforce SaaS.",
     href: "#/products",
     image: "/images/home/enterprise-businesses.png",
-    alt: "Enterprise technology professionals in a modern workspace",
+    alt: "Enterprise operations team reviewing warehouse and production dashboards",
   },
 ];
 
@@ -651,20 +753,22 @@ export const homeCaseStudies = [
     title: "Capital Markets Technology Transformation",
     text: "Illustrative engagement: modernising post-trade reconciliation and platform workflows for institutional banking.",
     image: "/images/home/case-study-capital-markets.png",
-    alt: "Financial data analytics on trading monitors",
+    alt: "Capital markets growth illustration with city skyline and rising charts",
   },
   {
-    domain: "AI ENGINEERING",
-    title: "Intelligent Business Process Automation",
-    text: "Illustrative engagement: deploying governed AI workflows to streamline enterprise exception handling.",
+    domain: "ENGINEERING AUTOMATION",
+    title: "Intelligent Mast Design & BOM Configurator",
+    text: "For a large defense firm, we replaced manual mast calculations and BOM preparation with a rule-driven Python configurator that generates designs, bills of materials and cost estimates.",
     image: "/images/home/case-study-ai-automation.png",
-    alt: "Abstract artificial intelligence and digital network visualization",
+    alt: "AI engineering illustration with documents flowing through an intelligent processor",
+    href: "#/insights/mast-bom",
+    pill: "Case Study",
   },
   {
     domain: "GLOBAL DELIVERY",
     title: "Scaling Technology Delivery for Global Enterprises",
     text: "Illustrative engagement: building cross-functional engineering and QA pods across Bengaluru, Noida and Brisbane.",
     image: "/images/home/case-study-global-delivery.png",
-    alt: "Cross-functional technology delivery team collaborating",
+    alt: "Global delivery specialists collaborating across time zones",
   },
 ];

@@ -5,6 +5,7 @@ import { CareersPage } from "./pages/CareersPage";
 import { AiPage, IndustriesPage, ServicesPage } from "./pages/PracticePage";
 import { ProductsPage } from "./pages/ProductsPage";
 import { ContactPage } from "./pages/ContactPage";
+import { CaseStudyPage } from "./pages/CaseStudyPage";
 import { InsightsPage } from "./pages/InsightsPage";
 import { readRoute, type PageName } from "./route";
 import { AiEngineering } from "./sections/AiEngineering";
@@ -66,7 +67,8 @@ export default function App() {
       <Header />
       <main id="main">
         {page === "about" ? <AboutPage /> : null}
-        {page === "insights" ? <InsightsPage /> : null}
+        {page === "insights" && hash.split("/")[2] === "mast-bom" ? <CaseStudyPage /> : null}
+        {page === "insights" && hash.split("/")[2] !== "mast-bom" ? <InsightsPage /> : null}
         {page === "contact" ? <ContactPage /> : null}
         {page === "industries" ? <IndustriesPage /> : null}
         {page === "services" ? <ServicesPage /> : null}

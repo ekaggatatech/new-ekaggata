@@ -65,11 +65,11 @@ export function Hero() {
             <div className="hero-telemetry">
               <div>
                 <span>PLATFORMS</span>
-                <strong>Murex · Summit</strong>
+                <strong>FO/MO/DO</strong>
               </div>
               <div>
                 <span>DELIVERY</span>
-                <strong className="accent">BLR · NOIDA · BNE</strong>
+                <strong className="accent">BLR · NOIDA · AUS</strong>
               </div>
               <div>
                 <span>PRODUCT</span>

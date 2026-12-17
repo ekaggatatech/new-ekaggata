@@ -15,7 +15,8 @@ export function InsightsPage() {
         (filter === "Case Studies" && item.filter === "Case Studies") ||
         (filter === "Industry Perspectives" && item.filter === "Industry Perspectives") ||
         (filter === "Whitepapers" && item.filter === "Whitepapers");
-      const matchesQuery = !needle || `${item.title} ${item.kicker}`.toLowerCase().includes(needle);
+      const matchesQuery =
+        !needle || `${item.title} ${item.kicker} ${"href" in item ? "defense mast bom configurator" : ""}`.toLowerCase().includes(needle);
       return matchesFilter && matchesQuery;
     });
   }, [filter, query]);
@@ -95,19 +96,32 @@ export function InsightsPage() {
             <p className="lede reveal">No matching editorial concepts. Try another topic or filter.</p>
           ) : (
             <div className="insight-grid">
-              {visible.map((item) => (
-                <article className="insight-card reveal" key={item.title}>
-                  <div className="insight-card-art">
-                    <img src={item.image} alt={item.alt} loading="lazy" />
-                  </div>
-                  <div className="pad">
-                    <p className="eyebrow mono">{item.kicker}</p>
-                    <h3>{item.title}</h3>
-                    <p className="text-link">Read More →</p>
-                    <p className="fine">Content placeholder · not yet published</p>
-                  </div>
-                </article>
-              ))}
+              {visible.map((item) => {
+                const published = "href" in item && Boolean(item.href);
+                const card = (
+                  <>
+                    <div className="insight-card-art">
+                      <img src={item.image} alt={item.alt} loading="lazy" />
+                    </div>
+                    <div className="pad">
+                      <p className="eyebrow mono">{item.kicker}</p>
+                      <h3>{item.title}</h3>
+                      <p className="text-link">{published ? "Read case study →" : "Read More →"}</p>
+                      <p className="fine">{published && "date" in item ? item.date : "Content placeholder · not yet published"}</p>
+                    </div>
+                  </>
+                );
+
+                return published ? (
+                  <a className="insight-card reveal" href={item.href} key={item.title}>
+                    {card}
+                  </a>
+                ) : (
+                  <article className="insight-card reveal" key={item.title}>
+                    {card}
+                  </article>
+                );
+              })}
             </div>
           )}
           <p className="fine reveal" style={{ marginTop: 22 }}>

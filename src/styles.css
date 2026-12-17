@@ -260,7 +260,8 @@ h1, h2, h3, .font-display {
 .hero-bg img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   opacity: 0.18;
   filter: saturate(0.6);
 }
@@ -660,8 +661,8 @@ a.review:hover, a.quote:hover { border-color: var(--blue); box-shadow: 0 10px 24
   box-shadow: none;
 }
 .insight-card .art,
-.insight-card-art { height: 190px; overflow: hidden; background: var(--deep-navy); }
-.insight-card-art img { width: 100%; height: 100%; object-fit: cover; }
+.insight-card-art { height: auto; overflow: hidden; background: #f4f7fb; }
+.insight-card-art img { width: 100%; height: auto; object-fit: contain; display: block; }
 .insight-card .pad { padding: 16px 18px 0; }
 .insight-card h3 { font-size: 20px; line-height: 28px; }
 
@@ -970,11 +971,11 @@ html.motion .panel.reveal.revealed { animation-duration: 0.36s; }
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  height: 360px;
-  background: var(--deep-navy);
+  height: auto;
+  background: #f4f7fb;
 }
 .intro-frame .art,
-.intro-frame img { width: 100%; height: 100%; object-fit: cover; }
+.intro-frame img { width: 100%; height: auto; object-fit: contain; display: block; }
 .contact-offices {
   display: grid;
   gap: 18px;
@@ -1109,9 +1110,9 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
   margin-bottom: 14px;
   border-bottom: 1px solid var(--border-dark);
 }
-.practice-panel-art { border-radius: 8px; overflow: hidden; height: 320px; background: #071525; }
+.practice-panel-art { border-radius: 8px; overflow: hidden; height: auto; background: #071525; }
 .practice-panel-art .art,
-.practice-panel-art img { width: 100%; height: 100%; object-fit: cover; }
+.practice-panel-art img { width: 100%; height: auto; object-fit: contain; display: block; }
 .practice-nav { background: #fff; border-bottom: 1px solid var(--line); }
 .practice-nav .wrap { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0; }
 .practice-nav-link {
@@ -1612,13 +1613,14 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
-  height: 380px;
-  background: var(--deep-navy);
+  height: auto;
+  background: #f4f7fb;
 }
 .ib-photo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 .lifecycle-strip { border-radius: 12px; background: var(--ice); border: 1px solid var(--line); padding: 28px; }
 .lifecycle-strip-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; align-items: center; }
@@ -1703,18 +1705,15 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
 }
 .industry-tile:hover { border-color: var(--primary-40); }
 .industry-tile-art {
-  height: 180px;
+  height: auto;
   overflow: hidden;
-  background: var(--deep-navy);
+  background: #f4f7fb;
 }
 .industry-tile-art img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 350ms var(--ease-reveal);
-}
-.industry-tile:hover .industry-tile-art img {
-  transform: scale(1.04);
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 .industry-tile-body { padding: 20px; display: grid; gap: 8px; flex: 1; }
 .industry-tile h3 { margin: 0; font-size: 16px; color: var(--navy); }
@@ -1780,14 +1779,15 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
   flex-direction: column;
 }
 .home-case-art {
-  height: 200px;
+  height: auto;
   overflow: hidden;
-  background: var(--deep-navy);
+  background: #f4f7fb;
 }
 .home-case-art img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 .home-case-body { padding: 24px; display: grid; gap: 10px; }
 .home-case-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
@@ -1802,6 +1802,44 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
 }
 .home-case h3 { margin: 0; font-size: 20px; line-height: 28px; color: var(--navy); }
 .home-case p { margin: 0; font-size: 14px; line-height: 22px; color: var(--muted); }
+a.home-case { color: inherit; text-decoration: none; }
+a.home-case:hover h3 { color: var(--primary-40); }
+a.insight-card { display: block; color: inherit; text-decoration: none; }
+.page-hero .crumb a { color: inherit; }
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.case-study-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.case-study-card h3 { margin: 8px 0; color: var(--navy); font-size: 20px; }
+.case-study-card p { margin: 0; color: var(--muted); }
+.case-study-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.case-study-table table { width: 100%; border-collapse: collapse; }
+.case-study-table th,
+.case-study-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+.case-study-table th { color: var(--navy); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.case-study-table td { color: var(--muted); }
+.case-study-table tr:last-child td { border-bottom: 0; }
+.case-study-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.case-study-list { margin: 18px 0 0; padding: 0; }
+.case-study-list li { list-style: none; margin: 0 0 12px; padding-left: 18px; position: relative; color: var(--navy); }
+.case-study-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 999px; background: var(--primary-blue); }
+.case-study-roadmap { display: grid; gap: 16px; margin-top: 20px; }
+.case-study-roadmap article { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.case-study-roadmap h3 { margin: 0 0 6px; color: var(--navy); font-size: 18px; }
+.case-study-roadmap p { margin: 0; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .case-study-grid,
+  .case-study-split { grid-template-columns: 1fr; }
+}
 
 .culture-section { background: var(--ice); border-top: 1px solid var(--line); }
 .culture-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
@@ -1818,11 +1856,11 @@ a.approach-card span { margin-top: auto; padding-top: 18px; color: var(--blue); 
 .culture-stat strong { font-family: var(--font-display); font-size: 28px; color: var(--primary-40); font-variant-numeric: tabular-nums; }
 .culture-stat span { font-size: 14px; color: var(--navy); }
 .culture-collage { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-.culture-tile { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; height: 220px; background: var(--deep-navy); }
-.culture-tile img { width: 100%; height: 100%; object-fit: cover; }
+.culture-tile { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; height: auto; background: #f4f7fb; }
+.culture-tile img { width: 100%; height: auto; object-fit: contain; display: block; }
 .culture-tile.wide { grid-column: span 7; }
 .culture-tile.tall { grid-column: span 5; }
-.culture-tile.full { grid-column: span 12; height: 190px; }
+.culture-tile.full { grid-column: span 12; height: auto; }
 
 .cta {
   background: var(--deep-navy);
