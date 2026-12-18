@@ -2,11 +2,17 @@ import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { AboutPage } from "./pages/AboutPage";
 import { CareersPage } from "./pages/CareersPage";
+import { LifePage } from "./pages/LifePage";
 import { AiPage, IndustriesPage, ServicesPage } from "./pages/PracticePage";
 import { ProductsPage } from "./pages/ProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { CaseStudyPage } from "./pages/CaseStudyPage";
+import { AiArticlePage } from "./pages/AiArticlePage";
+import { TradeLifecyclePage } from "./pages/TradeLifecyclePage";
+import { ArticlePage } from "./pages/ArticlePage";
+import { ImplementationCaseStudyPage } from "./pages/ImplementationCaseStudyPage";
 import { InsightsPage } from "./pages/InsightsPage";
+import { WhitepaperPage } from "./pages/WhitepaperPage";
 import { readRoute, type PageName } from "./route";
 import { AiEngineering } from "./sections/AiEngineering";
 import { Capabilities } from "./sections/Capabilities";
@@ -25,10 +31,21 @@ import { TrustStrip } from "./sections/TrustStrip";
 import { WhyEkaggata } from "./sections/WhyEkaggata";
 import { usePageMotion } from "./usePageMotion";
 
+function InsightRoute({ slug }: { slug?: string }) {
+  if (slug === "mast-bom") return <CaseStudyPage />;
+  if (slug === "connected-capital-markets") return <WhitepaperPage />;
+  if (slug === "front-to-back-operations") return <ArticlePage />;
+  if (slug === "enterprise-ai-investment-banking") return <AiArticlePage />;
+  if (slug === "connected-trade-lifecycle") return <TradeLifecyclePage />;
+  if (slug === "investment-banking-implementation") return <ImplementationCaseStudyPage />;
+  return <InsightsPage />;
+}
+
 export default function App() {
   const [page, setPage] = useState<PageName>(readRoute);
   const [hash, setHash] = useState(() => window.location.hash);
-  usePageMotion(page);
+  const insightSlug = hash.split("/")[2];
+  usePageMotion(page === "insights" ? `${page}/${insightSlug ?? ""}` : page);
 
   useEffect(() => {
     const onHash = () => {
@@ -67,14 +84,14 @@ export default function App() {
       <Header />
       <main id="main">
         {page === "about" ? <AboutPage /> : null}
-        {page === "insights" && hash.split("/")[2] === "mast-bom" ? <CaseStudyPage /> : null}
-        {page === "insights" && hash.split("/")[2] !== "mast-bom" ? <InsightsPage /> : null}
+        {page === "insights" ? <InsightRoute slug={insightSlug} /> : null}
         {page === "contact" ? <ContactPage /> : null}
         {page === "industries" ? <IndustriesPage /> : null}
         {page === "services" ? <ServicesPage /> : null}
         {page === "ai" ? <AiPage /> : null}
         {page === "products" ? <ProductsPage /> : null}
         {page === "careers" ? <CareersPage /> : null}
+        {page === "life" ? <LifePage /> : null}
         {page === "home" ? (
           <>
             <Hero />

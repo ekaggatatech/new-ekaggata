@@ -41,6 +41,7 @@ export function Footer() {
           <h3>Company</h3>
           <a href="#/about">About Us</a>
           <a href="#/careers">Careers</a>
+          <a href="#/life">Life at Ekaggata</a>
           <a href="#/insights">Insights</a>
           <a href="#/contact">Contact</a>
         </div>

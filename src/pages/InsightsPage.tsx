@@ -16,7 +16,7 @@ export function InsightsPage() {
         (filter === "Industry Perspectives" && item.filter === "Industry Perspectives") ||
         (filter === "Whitepapers" && item.filter === "Whitepapers");
       const matchesQuery =
-        !needle || `${item.title} ${item.kicker} ${"href" in item ? "defense mast bom configurator" : ""}`.toLowerCase().includes(needle);
+        !needle || `${item.title} ${item.kicker} ${"keywords" in item ? item.keywords : ""}`.toLowerCase().includes(needle);
       return matchesFilter && matchesQuery;
     });
   }, [filter, query]);
@@ -54,8 +54,8 @@ export function InsightsPage() {
             <p className="eyebrow mono">{featuredInsight.kicker}</p>
             <h2 id="featured-title">{featuredInsight.title}</h2>
             <p>{featuredInsight.text}</p>
-            <a className="btn btn-primary" href="#library">
-              Read More →
+            <a className="btn btn-primary" href={featuredInsight.href}>
+              {featuredInsight.cta}
             </a>
             <p className="fine">{featuredInsight.note}</p>
           </div>
@@ -106,7 +106,7 @@ export function InsightsPage() {
                     <div className="pad">
                       <p className="eyebrow mono">{item.kicker}</p>
                       <h3>{item.title}</h3>
-                      <p className="text-link">{published ? "Read case study →" : "Read More →"}</p>
+                      <p className="text-link">{published && "cta" in item ? item.cta : "Read More →"}</p>
                       <p className="fine">{published && "date" in item ? item.date : "Content placeholder · not yet published"}</p>
                     </div>
                   </>

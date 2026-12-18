@@ -14,9 +14,14 @@ export function CultureBand() {
               <strong>100+</strong>
               <span>Technology &amp; business professionals growing across Bengaluru, Noida &amp; Brisbane.</span>
             </div>
-            <a className="btn btn-primary" href="#/careers">
-              Build Your Career With Us →
-            </a>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#/careers">
+                Build Your Career With Us →
+              </a>
+              <a className="btn btn-line-navy" href="#/life">
+                Explore Life at Ekaggata →
+              </a>
+            </div>
           </div>
           <div className="culture-collage reveal">
             <div className="culture-tile wide">

@@ -38,13 +38,10 @@ export function Hero() {
             <svg viewBox="0 0 420 220" fill="none" aria-label="Interconnected enterprise technology architecture">
               <line x1="20" y1="110" x2="400" y2="110" stroke="#293E4F" strokeWidth="1" strokeDasharray="4 4" />
               <line x1="210" y1="20" x2="210" y2="200" stroke="#293E4F" strokeWidth="1" strokeDasharray="4 4" />
-              <path d="M90 55 L210 110 L330 55" stroke="#379DD1" strokeWidth="1.5" />
-              <path d="M90 165 L210 110 L330 165" stroke="#277B7B" strokeWidth="1.5" />
               <path d="M90 55 L90 165" stroke="#364958" strokeWidth="1.5" />
               <path d="M330 55 L330 165" stroke="#364958" strokeWidth="1.5" />
               <circle cx="210" cy="110" r="34" fill="#102432" stroke="#379DD1" strokeWidth="2" />
-              <circle cx="210" cy="110" r="22" fill="#1F3241" stroke="#6AB8B8" strokeWidth="1" />
-              <circle cx="210" cy="110" r="6" fill="#F8DF2F" />
+              <image href="/ekaggata-mark.png" x="193.7" y="88" width="32.5" height="44" preserveAspectRatio="xMidYMid meet" />
               <rect x="44" y="34" width="92" height="42" rx="6" fill="#102432" stroke="#379DD1" strokeWidth="1.5" />
               <text x="90" y="59" textAnchor="middle" fill="#FFFFFF" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600">
                 IT Consulting
@@ -59,13 +56,13 @@ export function Hero() {
               </text>
               <rect x="284" y="144" width="92" height="42" rx="6" fill="#102432" stroke="#F07736" strokeWidth="1.5" />
               <text x="330" y="169" textAnchor="middle" fill="#FFFFFF" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600">
-                HourMaker SaaS
+                SaaS Products
               </text>
             </svg>
             <div className="hero-telemetry">
               <div>
                 <span>PLATFORMS</span>
-                <strong>FO/MO/DO</strong>
+                <strong>FO/MO/BO</strong>
               </div>
               <div>
                 <span>DELIVERY</span>

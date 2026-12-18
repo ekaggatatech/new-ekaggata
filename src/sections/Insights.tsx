@@ -1,6 +1,23 @@
-import { homeCaseStudies } from "../content";
+import { useEffect, useState } from "react";
+import { publishedCaseStudies, type CaseStudySummary } from "../caseStudiesData";
 
 export function Insights() {
+  // Start with the bundled list so the section never flashes empty, then use whatever the backend returns.
+  const [caseStudies, setCaseStudies] = useState<CaseStudySummary[]>(publishedCaseStudies);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/case-studies", { signal: controller.signal, cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("bad response"))))
+      .then((data: { caseStudies?: CaseStudySummary[] }) => {
+        if (Array.isArray(data.caseStudies) && data.caseStudies.length > 0) setCaseStudies(data.caseStudies);
+      })
+      .catch(() => {
+        // Keep the bundled list when the API is unavailable (e.g. static hosting without the API route).
+      });
+    return () => controller.abort();
+  }, []);
+
   return (
     <section className="section home-insights" id="insights" aria-labelledby="insights-title">
       <div className="wrap">
@@ -13,35 +30,23 @@ export function Insights() {
             View All Case Studies →
           </a>
         </div>
-        <div className="case-grid">
-          {homeCaseStudies.map((item) => {
-            const body = (
-              <>
-                <div className="home-case-art">
-                  <img src={item.image} alt={item.alt} loading="lazy" />
+        <div className={caseStudies.length === 2 ? "case-grid case-grid-two" : "case-grid"}>
+          {caseStudies.map((item) => (
+            <a className="home-case reveal" href={item.href} key={item.href}>
+              <div className="home-case-art">
+                <img src={item.image} alt={item.alt} loading="lazy" />
+              </div>
+              <div className="home-case-body">
+                <div className="home-case-meta">
+                  <span className="eyebrow mono">{item.domain}</span>
+                  <span className="pill">{item.pill}</span>
                 </div>
-                <div className="home-case-body">
-                  <div className="home-case-meta">
-                    <span className="eyebrow mono">{item.domain}</span>
-                    <span className="pill">{"pill" in item && item.pill ? item.pill : "Placeholder Case Study"}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  {"href" in item && item.href ? <span className="text-link">Read case study →</span> : null}
-                </div>
-              </>
-            );
-
-            return "href" in item && item.href ? (
-              <a className="home-case reveal" href={item.href} key={item.title}>
-                {body}
-              </a>
-            ) : (
-              <article className="home-case reveal" key={item.title}>
-                {body}
-              </article>
-            );
-          })}
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span className="text-link">Read case study →</span>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

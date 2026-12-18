@@ -1,3 +1,5 @@
+// import { CareersForm } from "../sections/CareersForm"; // re-enable together with the CV form section below
+
 const interests = [
   {
     index: "01",
@@ -60,9 +62,16 @@ export function CareersPage() {
             <a className="btn btn-blue" href="#/contact">
               Start a Conversation →
             </a>
-            <a className="btn btn-line" href="#careers-interests">
+            <a className="btn btn-line" href="#/careers/careers-interests">
               Explore Focus Areas →
             </a>
+            <a className="btn btn-line" href="#/life">
+              Life at Ekaggata →
+            </a>
+            {/* When the CV form is re-enabled, add a hero button for it:
+            <a className="btn btn-line" href="#/careers/apply">
+              Share Your CV →
+            </a> */}
           </div>
           <p className="fine">
             Current vacancies and application details to be confirmed. No open roles are implied.
@@ -111,6 +120,23 @@ export function CareersPage() {
           </div>
         </div>
       </section>
+
+      {/* CV form: disabled until the Brevo endpoint is available on the main site.
+          To re-enable: uncomment this block and the CareersForm import at the top of the file.
+      <section className="section" id="apply" aria-labelledby="careers-apply">
+        <div className="wrap career-apply">
+          <div className="section-head reveal">
+            <p className="eyebrow mono">Join Our Team</p>
+            <h2 id="careers-apply">Share Your CV With Us.</h2>
+            <p className="lede">
+              Tell us a little about yourself and upload your CV or resume. Our recruitment team will get in touch when
+              opportunities align with your expertise.
+            </p>
+          </div>
+          <CareersForm />
+        </div>
+      </section>
+      */}
 
       <section className="section cta" aria-labelledby="careers-cta">
         <div className="wrap reveal">
