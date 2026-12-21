@@ -45,6 +45,14 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; }
+html,
+html.js,
+body,
+html.js body,
+#root,
+html.js #root {
+  background: #fff;
+}
 h1, h2, h3, p { margin: 0; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
