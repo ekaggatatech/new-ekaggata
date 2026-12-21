@@ -12,23 +12,53 @@ const empty = {
 
 export function ContactPage() {
   const [fields, setFields] = useState(empty);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "draft" | "error">("idle");
+  const [error, setError] = useState("");
 
   const update = (key: keyof typeof empty, value: string) => {
-    setSent(false);
+    setStatus("idle");
     setFields((current) => ({ ...current, [key]: value }));
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  // Enquiries are emailed to support@ekaggata.com through /api/contact/enquiry (Brevo). Until that endpoint is
+  // configured (no Brevo keys yet), the form falls back to opening a prepared email draft instead.
+  const openMailDraft = () => {
     const subject = encodeURIComponent(`${fields.enquiry} — ${fields.company}`);
     const body = encodeURIComponent(
       `Name: ${fields.firstName} ${fields.lastName}\nEmail: ${fields.email}\nCompany: ${fields.company}\nEnquiry: ${fields.enquiry}\n\n${fields.requirements}`,
     );
-    window.location.href = `mailto:sales@ekaggata.com?subject=${subject}&body=${body}`;
-    setSent(true);
+    window.location.href = `mailto:support@ekaggata.com?subject=${subject}&body=${body}`;
   };
 
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const honeypot = String(new FormData(event.currentTarget).get("website") ?? "");
+    if (honeypot) return;
+
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, website: honeypot }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; code?: string };
+      if (response.ok && result.ok) {
+        setFields(empty);
+        setStatus("sent");
+        return;
+      }
+      if (response.status === 400 || response.status === 429) {
+        setError(result.error ?? "We could not send your enquiry. Please try again.");
+        setStatus("error");
+        return;
+      }
+    } catch {
+      // Network problem or no backend: use the email draft below.
+    }
+    openMailDraft();
+    setStatus("draft");
+  };
   return (
     <>
       <section className="page-hero" aria-labelledby="contact-page-title">
@@ -88,6 +118,13 @@ export function ContactPage() {
           </div>
 
           <form className="enquiry" onSubmit={submit}>
+            <input
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+            />
             <p className="eyebrow mono">Enquiry Form</p>
             <h3>Tell Us About Your Requirements</h3>
             <p className="fine">Fields marked * are required.</p>
@@ -152,12 +189,16 @@ export function ContactPage() {
                 onChange={(event) => update("requirements", event.target.value)}
               />
             </label>
-            <button className="btn btn-primary" type="submit">
-              Send Enquiry →
+            <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : "Send Enquiry →"}
             </button>
-            {sent ? (
-              <p role="status">Your email draft to sales@ekaggata.com is ready. Send it to start the conversation.</p>
+            {status === "sent" ? (
+              <p role="status">Thank you. Your enquiry has been sent to our team and we will be in touch shortly.</p>
             ) : null}
+            {status === "draft" ? (
+              <p role="status">Your email draft to support@ekaggata.com is ready. Send it to start the conversation.</p>
+            ) : null}
+            {status === "error" ? <p role="alert">{error}</p> : null}
           </form>
         </div>
       </section>

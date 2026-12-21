@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { AboutPage } from "./pages/AboutPage";
 import { CareersPage } from "./pages/CareersPage";
+import { LegalPage } from "./pages/LegalPage";
 import { LifePage } from "./pages/LifePage";
 import { AiPage, IndustriesPage, ServicesPage } from "./pages/PracticePage";
 import { ProductsPage } from "./pages/ProductsPage";
@@ -92,6 +93,8 @@ export default function App() {
         {page === "products" ? <ProductsPage /> : null}
         {page === "careers" ? <CareersPage /> : null}
         {page === "life" ? <LifePage /> : null}
+        {page === "privacy" ? <LegalPage slug="privacy" /> : null}
+        {page === "terms" ? <LegalPage slug="terms" /> : null}
         {page === "home" ? (
           <>
             <Hero />

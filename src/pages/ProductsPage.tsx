@@ -244,7 +244,7 @@ function Catalog() {
             to partner with you.
           </p>
           <div className="cta-actions">
-            <a className="btn btn-blue" href="mailto:sales@ekaggata.com">
+            <a className="btn btn-blue" href="mailto:support@ekaggata.com">
               Talk to Our Experts →
             </a>
             <a className="btn btn-line" href="#/contact">
@@ -422,7 +422,7 @@ function ProductDetail({
             <a className="btn btn-blue" href="#/contact">
               Request a Demonstration →
             </a>
-            <a className="btn btn-line" href="mailto:sales@ekaggata.com">
+            <a className="btn btn-line" href="mailto:support@ekaggata.com">
               Talk to Our Experts →
             </a>
           </div>

@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from "react";
 
-// CVs are sent through the /api/careers/cv endpoint (server/careersPlugin.ts), which emails them via Brevo.
+// CVs are sent through the /api/careers/cv endpoint (server/mailPlugin.ts in dev, api/careers/cv.ts when deployed), which emails them via Brevo.
 const ENDPOINT = "/api/careers/cv";
 const FALLBACK_EMAIL = "recruitment-dl@ekaggata.com";
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = [".pdf", ".doc", ".docx"];
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -44,7 +44,7 @@ export function CareersForm() {
     }
     if (file.size > MAX_FILE_BYTES) {
       setStatus("error");
-      setMessage("Your file is larger than 5 MB. Please upload a smaller version.");
+      setMessage("Your file is larger than 3 MB. Please upload a smaller version.");
       return;
     }
 
@@ -103,7 +103,7 @@ export function CareersForm() {
       <label className="sr" htmlFor="cf-job">Job title</label>
       <input id="cf-job" name="jobTitle" required autoComplete="organization-title" placeholder="Job title" />
       <div className="career-form-file">
-        <label htmlFor="cf-file">Upload your CV / resume (PDF, DOC or DOCX, up to 5 MB)</label>
+        <label htmlFor="cf-file">Upload your CV / resume (PDF, DOC or DOCX, up to 3 MB)</label>
         <input id="cf-file" name="attachment" type="file" required accept=".pdf,.doc,.docx" />
       </div>
       <input className="career-form-honey" name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />

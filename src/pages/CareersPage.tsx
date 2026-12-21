@@ -146,7 +146,7 @@ export function CareersPage() {
             Share your background and interests. We will follow up when opportunities align with your expertise.
           </p>
           <div className="cta-actions">
-            <a className="btn btn-blue" href="mailto:sales@ekaggata.com">
+            <a className="btn btn-blue" href="mailto:support@ekaggata.com">
               Talk to Our Team →
             </a>
             <a className="btn btn-line" href="#/contact">

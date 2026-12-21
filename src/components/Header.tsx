@@ -5,6 +5,7 @@ const links = [
   { label: "About Us", href: "#/about" },
   { label: "Insights", href: "#/insights" },
   { label: "Careers", href: "#/careers" },
+  { label: "Life at Ekaggata", href: "#/life" },
 ];
 
 export function Header() {

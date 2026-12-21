@@ -8,7 +8,7 @@ export function Careers() {
         </div>
         <p>
           We look for domain specialists and engineers who are comfortable in regulated delivery. Write to{" "}
-          <a href="mailto:sales@ekaggata.com">sales@ekaggata.com</a> and tell us what you have shipped.
+          <a href="mailto:support@ekaggata.com">support@ekaggata.com</a> and tell us what you have shipped.
         </p>
       </div>
     </section>

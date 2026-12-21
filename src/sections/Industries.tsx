@@ -1,6 +1,6 @@
 import { aiCapabilities } from "../content";
 
-export function Industries({ exploreHref = "mailto:sales@ekaggata.com" }: { exploreHref?: string }) {
+export function Industries({ exploreHref = "mailto:support@ekaggata.com" }: { exploreHref?: string }) {
   return (
     <section className="section band" id="ai" aria-labelledby="ai-title">
       <div className="wrap">
