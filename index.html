@@ -24,6 +24,23 @@
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/home/hero.webp" as="image" type="image/webp" fetchpriority="high" />
+    <style>
+      html, body { margin: 0; }
+      html.js, html.js body, html.js #root { background: #102432; }
+      html.js #root { min-height: 100vh; }
+      html.js .boot-fallback {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+    <script>document.documentElement.classList.add("js")</script>
     <title>Ekaggata Technologies — Think Beyond</title>
     <script type="application/ld+json">
       {
@@ -85,6 +102,7 @@
   </head>
   <body>
     <div id="root">
+      <div class="boot-fallback">
       <header>
         <p>Ekaggata Technologies</p>
         <nav aria-label="Primary">
@@ -127,6 +145,7 @@
         <p>Registered office: Sector 16, Greater Noida, Uttar Pradesh 201301</p>
         <p>Australia office: Suite 70, Shop 59, 7-45 Redland Bay Road, Capalaba, Brisbane QLD 4157</p>
       </main>
+      </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

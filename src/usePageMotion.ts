@@ -1,7 +1,12 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
+
+function isInView(el: HTMLElement) {
+  const rect = el.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
 
 export function usePageMotion(token = "home") {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.getElementById("main");
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -16,12 +21,21 @@ export function usePageMotion(token = "home") {
       { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
 
+    const watchItem = (item: HTMLElement) => {
+      if (item.classList.contains("revealed")) return;
+      if (isInView(item)) {
+        item.classList.add("revealed");
+        return;
+      }
+      seen.observe(item);
+    };
+
     const watch = (node: ParentNode) => {
-      if (node instanceof HTMLElement && node.classList.contains("reveal") && !node.classList.contains("revealed")) {
-        seen.observe(node);
+      if (node instanceof HTMLElement && node.classList.contains("reveal")) {
+        watchItem(node);
       }
       if (node instanceof Element) {
-        node.querySelectorAll<HTMLElement>(".reveal:not(.revealed)").forEach((item) => seen.observe(item));
+        node.querySelectorAll<HTMLElement>(".reveal:not(.revealed)").forEach(watchItem);
       }
     };
 
