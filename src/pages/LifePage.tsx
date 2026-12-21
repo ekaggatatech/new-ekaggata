@@ -39,9 +39,9 @@ const eventPhotos = loadPhotos(
 );
 
 const peoplePhotos: Photo[] = [
-  { src: "/images/home/life-at-ekaggata-1.png", alt: "Team collaboration at Ekaggata" },
-  { src: "/images/home/life-at-ekaggata-2.png", alt: "Engineers working on enterprise technology" },
-  { src: "/images/home/life-at-ekaggata-3.png", alt: "Modern workplace and team discussion" },
+  { src: "/images/home/life-at-ekaggata-1.webp", alt: "Team collaboration at Ekaggata" },
+  { src: "/images/home/life-at-ekaggata-2.webp", alt: "Engineers working on enterprise technology" },
+  { src: "/images/home/life-at-ekaggata-3.webp", alt: "Modern workplace and team discussion" },
 ];
 
 const groups: Record<Group, Photo[]> = { people: peoplePhotos, office: officePhotos, events: eventPhotos };
@@ -253,7 +253,7 @@ export function LifePage() {
     <>
       <section className="page-hero" aria-labelledby="life-page-title">
         <div className="hero-bg" aria-hidden="true">
-          <img src="/images/hero/careers.png" alt="" />
+          <img src="/images/hero/careers.webp" alt="" />
         </div>
         <div className="wrap">
           <p className="crumb">

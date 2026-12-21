@@ -27,7 +27,7 @@ export function AboutPage() {
       <section className="page-hero" aria-labelledby="about-page-title">
         <div className="hero-bg" aria-hidden="true">
           <img
-            src="/images/hero/about-us.png"
+            src="/images/hero/about-us.webp"
             alt=""
           />
         </div>
@@ -58,7 +58,7 @@ export function AboutPage() {
         <div className="wrap intro-grid">
           <div className="intro-frame reveal">
             <img
-              src="/images/home/why-ekaggata.png"
+              src="/images/home/why-ekaggata.webp"
               alt="Enterprise specialists collaborating in a modern workplace"
               loading="lazy"
             />

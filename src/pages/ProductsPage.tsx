@@ -144,7 +144,7 @@ function Catalog() {
       <section className="catalog-hero" aria-labelledby="products-title">
         <div className="hero-bg" aria-hidden="true">
           <img
-            src="/images/home/enterprise-campus.png"
+            src="/images/home/enterprise-campus.webp"
             alt=""
           />
         </div>

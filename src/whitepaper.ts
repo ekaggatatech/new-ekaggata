@@ -5,7 +5,7 @@ export const connectedCapitalMarketsWhitepaper = {
   lede: "A reference architecture and transformation roadmap for investment banks and capital markets institutions.",
   author: "Ekaggata Technologies",
   date: "December 2026",
-  image: "/images/new2/ins-whitepaper-connected-capital-markets.jpg",
+  image: "/images/new2/ins-whitepaper-connected-capital-markets.webp",
   alt: "Capital markets growth illustration with city skyline and rising charts",
 
   summary: {

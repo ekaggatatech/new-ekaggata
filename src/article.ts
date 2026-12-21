@@ -6,7 +6,7 @@ export const frontToBackArticle = {
   lede: "From transaction processing to strategic business enablement.",
   author: "Ekaggata Technologies",
   date: "18 Dec 2026",
-  image: "/images/new2/ins-front-to-back.jpg",
+  image: "/images/new2/ins-front-to-back.webp",
   alt: "Financial services expertise across capital markets, risk, settlement and reporting",
 
   intro: [

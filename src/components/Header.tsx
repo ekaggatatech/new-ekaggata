@@ -85,7 +85,7 @@ export function Header() {
     <header className={open ? "site-header open" : scrolled ? "site-header scrolled" : "site-header"} id="top">
       <div className="header-inner">
         <a className="logo" href="#top" onClick={() => setOpen(false)}>
-          <img src="/ekaggata-logo.png" alt="Ekaggata — think beyond" />
+          <img src="/ekaggata-logo.webp" alt="Ekaggata — think beyond" width={955} height={345} />
         </a>
         <nav className="nav" aria-label="Primary">
           {megaMenus.map((menu) => (

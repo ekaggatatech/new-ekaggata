@@ -13,7 +13,7 @@ export function TrustStrip() {
               <div className="trust-set" key={copy} aria-hidden={copy > 0}>
                 {clients.map((client) => (
                   <div className="trust-logo" key={`${copy}-${client.name}`}>
-                    {client.logo ? <img src={client.logo} alt="" /> : null}
+                    {client.logo ? <img src={client.logo} alt="" width={160} height={48} loading="lazy" decoding="async" /> : null}
                     <span>{client.name}</span>
                   </div>
                 ))}

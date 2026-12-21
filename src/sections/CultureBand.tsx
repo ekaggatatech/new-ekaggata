@@ -26,21 +26,21 @@ export function CultureBand() {
           <div className="culture-collage reveal">
             <div className="culture-tile wide">
               <img
-                src="/images/home/life-at-ekaggata-1.png"
+                src="/images/home/life-at-ekaggata-1.webp"
                 alt="Team collaboration at Ekaggata"
                 loading="lazy"
               />
             </div>
             <div className="culture-tile tall">
               <img
-                src="/images/home/life-at-ekaggata-2.png"
+                src="/images/home/life-at-ekaggata-2.webp"
                 alt="Engineers working on enterprise technology"
                 loading="lazy"
               />
             </div>
             <div className="culture-tile full">
               <img
-                src="/images/home/life-at-ekaggata-3.png"
+                src="/images/home/life-at-ekaggata-3.webp"
                 alt="Modern workplace and team discussion"
                 loading="lazy"
               />

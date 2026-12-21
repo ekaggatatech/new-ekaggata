@@ -5,7 +5,7 @@ export const enterpriseAiArticle = {
   lede: "How enterprise-grade artificial intelligence is transforming capital markets, investment banking operations, risk management and technology delivery.",
   author: "Ekaggata Technologies",
   date: "18 Dec 2026",
-  image: "/images/new2/ins-enterprise-ai.jpg",
+  image: "/images/new2/ins-enterprise-ai.webp",
   alt: "AI engineering illustration with documents flowing through an intelligent processor",
 
   intro: {

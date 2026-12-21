@@ -20,8 +20,8 @@ export function ContactPage() {
     setFields((current) => ({ ...current, [key]: value }));
   };
 
-  // Enquiries are emailed to support@ekaggata.com through /api/contact/enquiry (Brevo). Until that endpoint is
-  // configured (no Brevo keys yet), the form falls back to opening a prepared email draft instead.
+  // Enquiries are emailed to support@ekaggata.com through /api/contact/enquiry (Brevo). If that endpoint is
+  // unavailable, the form falls back to opening a prepared email draft instead.
   const openMailDraft = () => {
     const subject = encodeURIComponent(`${fields.enquiry} — ${fields.company}`);
     const body = encodeURIComponent(
@@ -64,7 +64,7 @@ export function ContactPage() {
       <section className="page-hero" aria-labelledby="contact-page-title">
         <div className="hero-bg" aria-hidden="true">
           <img
-            src="/images/hero/about-us.png"
+            src="/images/hero/about-us.webp"
             alt=""
           />
         </div>

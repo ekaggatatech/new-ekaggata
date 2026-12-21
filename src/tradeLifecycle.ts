@@ -5,7 +5,7 @@ export const tradeLifecycleArticle = {
   lede: "Understanding how technology, people, and processes work together to create a seamless trading ecosystem.",
   author: "Ekaggata Technologies",
   date: "18 Dec 2026",
-  image: "/images/new2/ins-featured-capital-markets.png",
+  image: "/images/new2/ins-featured-capital-markets.webp",
 
   intro: [
     "In today’s rapidly evolving financial markets, successful trading is no longer defined solely by the ability to execute transactions quickly. It depends on how effectively financial institutions connect every stage of the trading process — from the initial investment decision to final settlement and reporting.",

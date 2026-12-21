@@ -60,7 +60,7 @@ export function LegalPage({ slug }: { slug: LegalDocument["slug"] }) {
     <>
       <section className="page-hero" aria-labelledby="legal-title">
         <div className="hero-bg" aria-hidden="true">
-          <img src="/images/hero/about-us.png" alt="" />
+          <img src="/images/hero/about-us.webp" alt="" />
         </div>
         <div className="wrap">
           <p className="crumb">Home / {doc.title}</p>

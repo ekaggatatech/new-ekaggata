@@ -3,8 +3,12 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true">
         <img
-          src="/images/home/hero.png"
+          src="/images/home/hero.webp"
           alt=""
+          width={1536}
+          height={1024}
+          fetchPriority="high"
+          decoding="async"
         />
       </div>
       <div className="hero-grid">
@@ -41,7 +45,7 @@ export function Hero() {
               <path d="M90 55 L90 165" stroke="#364958" strokeWidth="1.5" />
               <path d="M330 55 L330 165" stroke="#364958" strokeWidth="1.5" />
               <circle cx="210" cy="110" r="34" fill="#102432" stroke="#379DD1" strokeWidth="2" />
-              <image href="/ekaggata-mark.png" x="193.7" y="88" width="32.5" height="44" preserveAspectRatio="xMidYMid meet" />
+              <image href="/ekaggata-mark.webp" x="193.7" y="88" width="32.5" height="44" preserveAspectRatio="xMidYMid meet" />
               <rect x="44" y="34" width="92" height="42" rx="6" fill="#102432" stroke="#379DD1" strokeWidth="1.5" />
               <text x="90" y="59" textAnchor="middle" fill="#FFFFFF" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600">
                 IT Consulting

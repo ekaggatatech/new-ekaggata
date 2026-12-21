@@ -23,7 +23,15 @@ export function Certifications({ tone = "default" }: CertificationsProps) {
         <div className="cert-grid">
           {certifications.map((cert) => (
             <div className="cert reveal" key={cert.name}>
-              <img className="cert-logo" src={cert.logo} alt="" />
+              <img
+                className="cert-logo"
+                src={cert.logo}
+                alt=""
+                width={cert.width}
+                height={cert.height}
+                loading="lazy"
+                decoding="async"
+              />
               <span>{cert.name}</span>
             </div>
           ))}

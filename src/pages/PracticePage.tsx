@@ -193,7 +193,7 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Capital Markets",
     title: "Built for the complexity\nof capital markets.",
     lede: "Specialist expertise across trading, platforms and the full trade lifecycle. We connect your business priorities with the technology and operating models that support them.",
-    image: "/images/new2/ind-capital-markets.png",
+    image: "/images/new2/ind-capital-markets.webp",
     imageAlt: "Capital markets growth illustration with city skyline and rising charts",
     overviewTitle: "Domain depth.\nFrom trade to technology.",
     overview:
@@ -272,7 +272,7 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Asset & Wealth Management",
     title: "From the portfolio decision\nto client reporting.",
     lede: "Investment operations, fund administration and client reporting, connected across the asset and wealth management lifecycle. Platform experience includes Multifonds and SimCorp Dimension.",
-    image: "/images/new2/ind-asset-wealth-management.png",
+    image: "/images/new2/ind-asset-wealth-management.webp",
     imageAlt: "Capital markets growth illustration with city skyline and rising charts",
     overviewTitle: "The investment book,\nend to end.",
     overview:
@@ -305,7 +305,7 @@ const industryPages: IndustryPage[] = [
     crumb: "Home / Industries / Fintech & Financial Technology",
     title: "Financial products,\nengineered for the market.",
     lede: "Product engineering for fintech and financial technology firms — platforms, integrations and the operating model around them.",
-    image: "/images/new2/ind-fintech.png",
+    image: "/images/new2/ind-fintech.webp",
     imageAlt: "Enterprise operations team reviewing warehouse and production dashboards",
     overviewTitle: "A product the market\ncan actually run.",
     overview:
@@ -432,7 +432,7 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Capital Markets Consulting",
     title: "Domain insight.\nDelivery confidence.",
     lede: "Capital markets consulting that connects business requirements, platform realities and operational change — from discovery through implementation.",
-    image: "/images/new2/cap-capital-markets-consulting.png",
+    image: "/images/new2/cap-capital-markets-consulting.webp",
     imageAlt: "Capital markets growth illustration with city skyline and rising charts",
     overviewTitle: "The bridge between\nbusiness and technology.",
     overview:
@@ -462,7 +462,7 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Investment Banking Operations",
     title: "Front to back.\nOperational delivery.",
     lede: "Front Office, Middle Office and Back Office expertise for connected operational transformation across the investment banking value chain.",
-    image: "/images/new2/cap-investment-banking-operations.png",
+    image: "/images/new2/cap-investment-banking-operations.webp",
     imageAlt: "Investment banking specialists reviewing financial reports",
     overviewTitle: "The handoff\nfrom desk to books.",
     overview:
@@ -492,7 +492,7 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Digital Engineering & Product Development",
     title: "Turning ideas into\nscalable products.",
     lede: "Product thinking and engineering discipline, from initial discovery to long-term evolution. Custom software, SaaS platforms, application modernisation and system integration.",
-    image: "/images/new2/cap-digital-engineering.png",
+    image: "/images/new2/cap-digital-engineering.webp",
     imageAlt: "Enterprise operations team reviewing warehouse and production dashboards",
     overviewTitle: "Engineering with\na product in mind.",
     overview:
@@ -522,7 +522,7 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Enterprise Platforms & Integration",
     title: "Platforms that\nwork together.",
     lede: "Integration across capital-markets platforms, core banking and enterprise systems, so data and processes move with the business.",
-    image: "/images/new2/cap-enterprise-platforms.png",
+    image: "/images/new2/cap-enterprise-platforms.webp",
     imageAlt: "Enterprise systems architecture and engineering",
     overviewTitle: "The landscape\nbehind the process.",
     overview:
@@ -552,7 +552,7 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Technology & Business Consulting",
     title: "Business intent.\nTechnology that fits.",
     lede: "Business and functional consulting, technology strategy and transformation, so the intended outcome has an architecture and a delivery path.",
-    image: "/images/new2/cap-technology-business-consulting.png",
+    image: "/images/new2/cap-technology-business-consulting.webp",
     imageAlt: "Technology and business consulting leadership meeting",
     overviewTitle: "Advice that can\nbe delivered.",
     overview:
@@ -582,7 +582,7 @@ const servicePages: ServicePage[] = [
     crumb: "Home / Services / Staff Augmentation",
     title: "Specialist people.\nInside your team.",
     lede: "Specialist BFSI talent, enterprise technology professionals and dedicated delivery teams, shaped around the work rather than a generic bench.",
-    image: "/images/new2/cap-staff-augmentation.png",
+    image: "/images/new2/cap-staff-augmentation.webp",
     imageAlt: "Global capability centre team collaborating in person and on a video wall",
     overviewTitle: "The right expertise,\nin your delivery.",
     overview:
@@ -680,7 +680,7 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation",
     title: "Intelligence that works\nwithin your business.",
     lede: "Bring AI into real enterprise workflows, with financial services context, trusted data foundations and a practical path from possibility to adoption.",
-    image: "/images/new2/ai-financial-services.png",
+    image: "/images/new2/ai-financial-services.webp",
     imageAlt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
   {
@@ -689,7 +689,7 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / Generative AI & Agentic AI",
     title: "Knowledge-led assistants.\nCoordinated workflows.",
     lede: "Generative AI and agentic AI for enterprise work: knowledge-led assistants and coordinated AI workflows, with financial services context and a practical path to adoption.",
-    image: "/images/new2/ai-generative-agentic.png",
+    image: "/images/new2/ai-generative-agentic.webp",
     imageAlt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
   {
@@ -698,7 +698,7 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / Intelligent Process Automation",
     title: "People, rules and\nintelligent execution.",
     lede: "Intelligent process automation that connects people, rules and task execution inside the workflows your operations already run.",
-    image: "/images/new2/ai-intelligent-process-automation.png",
+    image: "/images/new2/ai-intelligent-process-automation.webp",
     imageAlt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
   {
@@ -707,7 +707,7 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / AI Product Engineering",
     title: "AI-enabled products\nfor enterprise adoption.",
     lede: "Build AI-enabled products for enterprise adoption, from the workflow and the data through integration, testing and human oversight.",
-    image: "/images/new2/ai-product-engineering.png",
+    image: "/images/new2/ai-product-engineering.webp",
     imageAlt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
   {
@@ -716,7 +716,7 @@ const aiPractices: AiPractice[] = [
     crumb: "Home / AI & Automation / Data Engineering & Analytics",
     title: "Trusted data.\nActionable insight.",
     lede: "Trusted data foundations and actionable insight, so intelligent automation has something reliable to work from.",
-    image: "/images/new2/ai-data-engineering-analytics.png",
+    image: "/images/new2/ai-data-engineering-analytics.webp",
     imageAlt: "AI engineering illustration with documents flowing through an intelligent processor",
   },
 ];

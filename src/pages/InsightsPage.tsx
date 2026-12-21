@@ -26,7 +26,7 @@ export function InsightsPage() {
       <section className="page-hero" aria-labelledby="insights-page-title">
         <div className="hero-bg" aria-hidden="true">
           <img
-            src="/images/hero/insights.png"
+            src="/images/hero/insights.webp"
             alt=""
           />
         </div>

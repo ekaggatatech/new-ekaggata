@@ -7,7 +7,7 @@ export const ibImplementationCaseStudy = {
   client: "A large client, for a Saudi digital bank programme",
   confidentiality:
     "Confidential: the end customer is anonymised due to partner and customer confidentiality.",
-  image: "/images/new2/ins-ib-platform-implementation.jpg",
+  image: "/images/new2/ins-ib-platform-implementation.webp",
   alt: "Investment banking specialists reviewing financial reports",
 
   metrics: [

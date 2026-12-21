@@ -1,4 +1,4 @@
-// import { CareersForm } from "../sections/CareersForm"; // re-enable together with the CV form section below
+import { CareersForm } from "../sections/CareersForm";
 
 const interests = [
   {
@@ -42,7 +42,7 @@ export function CareersPage() {
       <section className="page-hero" aria-labelledby="careers-page-title">
         <div className="hero-bg" aria-hidden="true">
           <img
-            src="/images/hero/careers.png"
+            src="/images/hero/careers.webp"
             alt=""
           />
         </div>
@@ -59,8 +59,8 @@ export function CareersPage() {
             and help enterprises transform with purpose.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-blue" href="#/contact">
-              Start a Conversation →
+            <a className="btn btn-blue" href="#/careers/apply">
+              Share Your CV →
             </a>
             <a className="btn btn-line" href="#/careers/careers-interests">
               Explore Focus Areas →
@@ -68,10 +68,6 @@ export function CareersPage() {
             <a className="btn btn-line" href="#/life">
               Life at Ekaggata →
             </a>
-            {/* When the CV form is re-enabled, add a hero button for it:
-            <a className="btn btn-line" href="#/careers/apply">
-              Share Your CV →
-            </a> */}
           </div>
           <p className="fine">
             Current vacancies and application details to be confirmed. No open roles are implied.
@@ -121,8 +117,6 @@ export function CareersPage() {
         </div>
       </section>
 
-      {/* CV form: disabled until the Brevo endpoint is available on the main site.
-          To re-enable: uncomment this block and the CareersForm import at the top of the file.
       <section className="section" id="apply" aria-labelledby="careers-apply">
         <div className="wrap career-apply">
           <div className="section-head reveal">
@@ -136,7 +130,6 @@ export function CareersPage() {
           <CareersForm />
         </div>
       </section>
-      */}
 
       <section className="section cta" aria-labelledby="careers-cta">
         <div className="wrap reveal">
@@ -146,8 +139,8 @@ export function CareersPage() {
             Share your background and interests. We will follow up when opportunities align with your expertise.
           </p>
           <div className="cta-actions">
-            <a className="btn btn-blue" href="mailto:support@ekaggata.com">
-              Talk to Our Team →
+            <a className="btn btn-blue" href="#/careers/apply">
+              Share Your CV →
             </a>
             <a className="btn btn-line" href="#/contact">
               Contact Us →

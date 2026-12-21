@@ -6,6 +6,7 @@ export function Insights() {
   const [caseStudies, setCaseStudies] = useState<CaseStudySummary[]>(publishedCaseStudies);
 
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
     const controller = new AbortController();
     fetch("/api/case-studies", { signal: controller.signal, cache: "no-store" })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("bad response"))))

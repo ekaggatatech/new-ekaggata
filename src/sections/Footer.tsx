@@ -34,7 +34,7 @@ export function Footer() {
       <div className="wrap foot-grid">
         <div>
           <a className="logo" href="#top">
-            <img src="/ekaggata-logo.png" alt="Ekaggata — think beyond" />
+            <img src="/ekaggata-logo.webp" alt="Ekaggata — think beyond" width={955} height={345} />
           </a>
           <p>
             Enterprise technology consulting, AI engineering, investment banking operations and SaaS products. Think
@@ -93,6 +93,7 @@ export function Footer() {
           <a href="#/contact">Consulting enquiries</a>
           <a href="#/products/hourmaker">HourMaker demo</a>
           <a href="mailto:support@ekaggata.com">support@ekaggata.com</a>
+          <a href="tel:+919886759219">+91 98867 59219</a>
         </div>
       </div>
       <div className="wrap legal">

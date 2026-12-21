@@ -19,10 +19,10 @@ export type MailResult = { status: number; body: Record<string, unknown> };
 
 export function readMailConfig(env: Record<string, string | undefined>): MailConfig {
   return {
-    apiKey: env.BREVO_API_KEY ?? "",
-    senderEmail: env.BREVO_SENDER_EMAIL ?? "",
-    cvRecipient: env.CV_RECIPIENT || "recruitment-dl@ekaggata.com",
-    enquiryRecipient: env.ENQUIRY_RECIPIENT || "support@ekaggata.com",
+    apiKey: (env.BREVO_API_KEY ?? "").trim(),
+    senderEmail: (env.BREVO_SENDER_EMAIL ?? "").trim(),
+    cvRecipient: (env.CV_RECIPIENT ?? "").trim() || "recruitment-dl@ekaggata.com",
+    enquiryRecipient: (env.ENQUIRY_RECIPIENT ?? "").trim() || "support@ekaggata.com",
   };
 }
 
